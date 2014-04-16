@@ -2,9 +2,9 @@ See [Change History](Change-History) for a version history of the engine.
 
 See the [Terminology](Terminology) page for help understanding some of the terms used by the wiki.
 
-[Engine Concepts](Engine Concepts)
+Check the [Engine Concepts](Engine Concepts) page to learn how pieces of SadConsole work.
 
-[Tutorials](Tutorials]
+Read up on the [Tutorials](Tutorials) provided here which will walk you through doing various tasks with SadConsole.
 
 ### Getting Started
 SadConsole is pretty simple to get up and running. If you're working with the starter project included in the source code, you can tweak that to test out engine features. However, if you are starting with a new MonoGame or XNA project, you must follow these steps to integrate SadConsole:
