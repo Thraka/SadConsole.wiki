@@ -1,3 +1,4 @@
 This page links to all the tutorials provided by this wiki.
 
 [How to Create and Print on a Console](How to Create and Print on a Console)
+[How to Change the Cell Size of a Console](How to Change the Cell Size of a Console)
