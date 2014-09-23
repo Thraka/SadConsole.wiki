@@ -10,7 +10,8 @@ The frame instance created by the animation is a _CellSurface_ that you draw to.
 
 # Example
 The following example demonstrates how to create a basic animation and add it to an entity. It doesn't draw on the frames though, you would have to do that yourself.
-`
+
+```C#
 // Name of animation and the size of the frames (9x9 chosen so that we have a true center cell located at 5,5)
 // By using the name of "default" we ensure that this animation is automatically rendered when the entity is.
 // An entity always has an animation named "default" and if we used a different name, we would have to set that animation as the current.
@@ -41,4 +42,4 @@ Entity myObject = new Entity();
 
 // Add our new animation. Since it's named "default" it will replace the existing auto-created "default" animation
 myObject.AddAnimation(movement);
-`
+```
