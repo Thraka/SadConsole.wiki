@@ -43,7 +43,7 @@ int character = console.CellData.GetCharacter(41, 22);
 char character = 'B';
 console.CellData.SetCharacter(41, 22, character);
 ```
-###### Set a character with a foreground colo
+###### Set a character with a foreground color
 ```C#
 console.CellData.SetCharacter(41, 22, 13, Color.Purple);
 ```
