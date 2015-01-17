@@ -6,7 +6,7 @@ When the mouse and keyboard information is sent to a console, the *SadConsole.Co
 ---
 Input processing by the engine can be toggled on or off with the *Engine.UseKeyboard* and *Engine.UseMouse* properties. Both input types are off by default.
 
-The *Engine.ActiveConsole* property specifies which console should receive keyboard events. This console is considered the focused console. No other console will ever receive keyboard input, however, other consoles may receive mouse input. When this property changes, the *Console.Focused()* and *Console.FocusLost()* methods are called on the appropriate consoles.
+The ***Engine.ActiveConsole*** property specifies which console should receive keyboard events. This console is considered the focused console. No other console will ever receive keyboard input, however, other consoles may receive mouse input. When this property changes, the *Console.Focused()* and *Console.FocusLost()* methods are called on the appropriate consoles.
 
 ##### Mouse Details
 The mouse works similar to the keyboard. The left and right button states are tracked, as well as any information related to the console under the mouse. The *MouseInfo.ProcessMouse(GameTime)* method is called by the *Engine.Update(GameTime, bool)* method and sets all of the following properties according the current state of the mouse.
