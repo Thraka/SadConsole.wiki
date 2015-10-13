@@ -2,6 +2,8 @@ This page is to help those who use the NuGet package. Check out the [main page](
 
 When you use the NuGet package for SadConsole, you are either using it in a MonoGame project or a standard Windows project.
 
+Starting from scratch? [Read below](#create-a-new-project).
+
 ### From a MonoGame project created in Visual Studio
 When you used New Project and created a MonoGame project, MonoGame created all of the scaffolding that initializes MonoGame. It's simple to add support for SadConsole to these projects. Only a few things are required.
 
@@ -134,7 +136,8 @@ This file contains the initialization code required for MonoGame. In it, the Sad
 
 ### Create a new project
 
-If you're creating a new project from scratch, the best way would be to 
+If you're creating a new project from scratch, the best way would be to:
+
 1. Create a new **Windows/Classic Desktop/Empty Project** project type.
 2. Add the [NuGet package](https://www.nuget.org/packages/EdCanHack.SadConsole.Platforms.Windows.Core/).
 2. In the project properties, set the **Output type** to **Windows Application**.
