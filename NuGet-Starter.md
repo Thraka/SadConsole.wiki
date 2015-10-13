@@ -13,7 +13,7 @@ When you used New Project and created a MonoGame project, MonoGame created all o
 The [root of the wiki](https://github.com/Thraka/SadConsole/wiki) provides the code for these steps.
 
 ### From a new .NET project
-When you create a [new .NET project](#create-a-new-project), and added the [SadConsole NuGet Package](), you must modify it to initialize MonoGame and SadConsole.
+When you create a [new .NET project](#create-a-new-project), and added the [SadConsole NuGet Package](https://www.nuget.org/packages/EdCanHack.SadConsole.Platforms.Windows.Core/), you must modify it to initialize MonoGame and SadConsole.
 
 1. Create or update the `program.cs` file:
 
@@ -63,23 +63,32 @@ This file contains the initialization code required for MonoGame. In it, the Sad
             {
                 graphics = new GraphicsDeviceManager(this);
                 Content.RootDirectory = "Content";
-
                 var sadConsoleComponent = new SadConsole.EngineGameComponent(this, () =>
                 {
-
-                    using (var stream = System.IO.File.OpenRead("Cheepicus12.font"))
+                    // Use the default square font
+                    using (var stream = System.IO.File.OpenRead("Fonts/Cheepicus12.font"))
                         SadConsole.Engine.DefaultFont = SadConsole.Serializer.Deserialize<SadConsole.Font>(stream);
 
+                    int width = 80;
+                    int height = 60;
 
-                    SadConsole.Engine.DefaultFont.ResizeGraphicsDeviceManager(graphics, 80, 60, 0, 0);
+                    // Use the IBM console style font
+                    //using (var stream = System.IO.File.OpenRead("Fonts/IBM.font"))
+                    //    SadConsole.Engine.DefaultFont = SadConsole.Serializer.Deserialize<SadConsole.Font>(stream);
+
+                    //int width = 80;
+                    //int height = 30;
+
+                    SadConsole.Engine.DefaultFont.ResizeGraphicsDeviceManager(graphics, width, height, 0, 0);
                     SadConsole.Engine.UseMouse = true;
                     SadConsole.Engine.UseKeyboard = true;
 
-                    var mapConsole = new Consoles.MapConsole(80, 60);
+                    var sampleConsole = new SadConsole.Consoles.Console(width, height);
 
-                    SadConsole.Engine.ConsoleRenderStack.Add(mapConsole);
+                    sampleConsole.FillWithRandomGarbage(true);
 
-                    SadConsole.Engine.ActiveConsole = mapConsole;
+                    SadConsole.Engine.ConsoleRenderStack.Add(sampleConsole);
+                    SadConsole.Engine.ActiveConsole = sampleConsole;
                 });
 
                 Components.Add(sadConsoleComponent);
@@ -121,4 +130,13 @@ This file contains the initialization code required for MonoGame. In it, the Sad
     }
     ```
 
+3. In the project properties, make sure the **Startup object** is set to your `Program` class.
+
 ### Create a new project
+
+If you're creating a new project from scratch, the best way would be to 
+1. Create a new **Windows/Classic Desktop/Empty Project** project type.
+2. Add the [NuGet package](https://www.nuget.org/packages/EdCanHack.SadConsole.Platforms.Windows.Core/).
+2. In the project properties, set the **Output type** to **Windows Application**.
+3. In the project properties, make sure the **Startup object** is set to your `Program` class.
+4. Follow the directions [above](#from-a-new-net-project)
