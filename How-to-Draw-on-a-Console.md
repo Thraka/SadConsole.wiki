@@ -58,7 +58,7 @@ Setting the character cell-by-cell is not very efficient when you have a string 
 console.CellData.Print(2, 0, "This will be printed at 2,0");
 ```
 
-Additionally, you can get stuff the cell data characters into a string, by using an x,y location, and a length of string you want. For example, the previous code example printed a string at 2,0 that was 27 characters long, to pull that string back out into a variable, you can do this:
+Additionally, you can stuff the cell data characters into a string, by using an x,y location, and a length of string you want. For example, the previous code example printed a string at 2,0 that was 27 characters long, to pull that string back out into a variable, you would use:
 ```C#
 string text = console.CellData.GetString(2, 0, 27);
 ```
