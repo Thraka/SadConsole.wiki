@@ -24,4 +24,13 @@ myConsole.ViewArea = null;
 ```
 
 ### Entities
-Entities are powerful because they represent animated consoles. Even though many of the entities I use in my game are not animated, I use entities when I want to position characters independently of the console. While the engine generally handles the drawing of a console, you usually tell an entity to be drawn. 
+Entities are powerful because they represent independent animated consoles. Even though many of the entities I use in my games are not animated, I still use entities when I want to position characters independently of the console, for example a smiley face character that moves around.
+
+*Hey, if my entity is not going to be animated, why would I want to use this instead of a console?* Good question. The reason is that if you move characters around on the console, you need to remember what was in their previous position.
+
+Think of it like this. If you print a character at `(20, 30)` to represent the player and then the player presses the left-arrow key, you need to move the character left by one cell. You do this by printing the character at `(19, 30)`. However the old location `(20, 30)` still has a character there. Now you need to **erase** the old location so it is blank. Let's say in this case your player is currently walking through a forest of green and yellow tiles, you'll need to remember what was there prior to the character and restore it instead of **erase** it.
+
+Entities help solve this problem because you position them physically on the screen instead of physically on an individual console.
+
+##### Problems
+A problem however arrives when your console is not located at (0, 0) or you're using a view port. You need to track the rendering position of the entity along with where he's supposed to appear in the game world which is represented by your console.
