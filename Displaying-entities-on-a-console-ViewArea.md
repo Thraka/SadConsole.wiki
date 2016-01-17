@@ -34,3 +34,22 @@ Entities help solve this problem because you position them physically on the scr
 
 ##### Problems
 A problem however arrives when your console is not located at (0, 0) or you're using a view port. You need to track the rendering position of the entity along with where he's supposed to appear in the game world which is represented by your console.
+
+For example, if you position your console on the screen at (5, 5) this makes the left-most (0, 0) cell of the console draw there. If your entity is positioned at (1, 1) the entity will not appear on the console because remember, the entity position represents where on the **screen** it is located.
+
+###### Example
+```csharp
+var console = new Console(10, 5);
+console.CanUseKeyboard = true;
+console.Position = new Point(5, 3);
+console.CellData.Fill(Color.Purple, Color.LightGray, 250, null);
+
+var entity = new SadConsole.Entities.Entity();
+entity.Animations[0].Frames[0].SetCharacter(0, 0, 1);
+entity.Animations[0].Frames[0].SetForeground(0, 0, Color.Green);
+entity.Animations[0].Frames[0].SetBackground(0, 0, Color.Transparent);
+entity.Position = new Point(1, 1);
+entity.Update();
+```
+![bad entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-bad.png)
+
