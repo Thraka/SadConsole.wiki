@@ -42,14 +42,30 @@ For example, if you position your console on the screen at (5, 5) this makes the
 var console = new Console(10, 5);
 console.CanUseKeyboard = true;
 console.Position = new Point(5, 3);
-console.CellData.Fill(Color.Purple, Color.LightGray, 250, null);
+console.CellData.Fill(Color.Purple, Color.DarkGray, 250, null);
 
 var entity = new SadConsole.Entities.Entity();
 entity.Animations[0].Frames[0].SetCharacter(0, 0, 1);
-entity.Animations[0].Frames[0].SetForeground(0, 0, Color.Green);
+entity.Animations[0].Frames[0].SetForeground(0, 0, Color.GreenYellow);
 entity.Animations[0].Frames[0].SetBackground(0, 0, Color.Transparent);
 entity.Position = new Point(1, 1);
 entity.Update();
+
+// Note, you need to call `entity.Render` after the console has been rendered
 ```
+
 ![bad entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-bad.png)
 
+To fix this the entity has a property called `PositionOffset` which offsets the cell on the screen where the entity would be rendered. To sync any entity's position with a console use this code:
+
+```csharp
+entity.PositionOffset = console.Position - console.ViewArea.Location;
+```
+
+![good entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-good.png)
+
+If you're using `ViewArea` on your console, you need to check and makes sure that the entity is actually located within the view of the console so that it doesn't appear outside of the render area. Set the entity `IsVisible` property to indicate this:
+
+```csharp
+entity.IsVisible = console.ViewArea.Contains(entity.Position);
+```
