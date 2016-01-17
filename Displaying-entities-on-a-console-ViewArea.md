@@ -1,8 +1,6 @@
-**IN PROGRESS**
+The `ViewArea` property on a `Console` allows you to only display a small section of the console. This way you can have a giant console that is bigger than the game window and allows you to scroll around. This is very useful for a console that represents the map or play area.
 
-The `ViewArea` property on a `Console` allows you to only display a small section of the console. This way you can have a giant console that is bigger than the game window and allows you to scroll around.
-
-Here is an example (video) of a console with a bunch of random characters and colors. The console is 1000x1000 but the view area is only 80x24
+Here is an example (click on the screenshot) of a console with a bunch of random characters and colors. The console is 1000x1000 but the view area is only 80x24 and it can be scrolled.
 
 [![scrolling console](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/scrolling-example.png)](http://imgur.com/r7R7VA2)
 
@@ -64,7 +62,7 @@ entity.PositionOffset = console.Position - console.ViewArea.Location;
 
 ![good entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-good.png)
 
-If you're using `ViewArea` on your console, you need to check and makes sure that the entity is actually located within the view of the console so that it doesn't appear outside of the render area. Set the entity `IsVisible` property to indicate this:
+If you're using `ViewArea` on your console, you need to check and makes sure that the entity is actually located within the view of the console so that it doesn't appear outside of the render area. Set the entity `IsVisible` to hide entities that are outside of what you're showing the user. Obviously if your console is exactly the same size of the view area you don't really have to worry about this.
 
 ```csharp
 entity.IsVisible = console.ViewArea.Contains(entity.Position);
