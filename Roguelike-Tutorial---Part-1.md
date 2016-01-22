@@ -168,4 +168,4 @@ We've initialized MonoGame, configured SadConsole, and displayed a simple consol
 
 In the next step (comming soon) of the tutorial we'll create our own custom console and display a player character on it.
 
-[Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial - Part 1.zip)
+[Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%201.zip?raw=true)
