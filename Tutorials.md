@@ -5,3 +5,7 @@ This page links to all the tutorials provided by this wiki.
 [How to Change the Cell Size of a Console](How to Change the Cell Size of a Console)
 
 [How to Draw on a Console](How to Draw on a Console)
+
+## Roguelike Tutorials
+
+(Part 1 - Creating a new SadConsole project)[Roguelike-Tutorial---Part-1]
