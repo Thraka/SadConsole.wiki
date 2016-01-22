@@ -8,4 +8,4 @@ This page links to all the tutorials provided by this wiki.
 
 ## Roguelike Tutorials
 
-(Part 1 - Creating a new SadConsole project)[Roguelike-Tutorial---Part-1]
+[Part 1 - Creating a new SadConsole project](Roguelike-Tutorial---Part-1)
