@@ -19,7 +19,7 @@ You need to create a new blank .NET project in Visual Studio. You can use C# or 
     ![nuget preview](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/part-1/part-1-nuget.png)
     
     >**NOTE**  
-    >You can close the NuGet SadConsole Starter page that pops up, we'll walk through that.
+    >You can close the NuGet SadConsole Starter page that pops up, we're going to do all of the steps described by the starter page here.
 
 5. Right-click on the project in the **Solution Explorer** and choose **Properties**.
 
