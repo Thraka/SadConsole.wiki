@@ -43,3 +43,5 @@ Entity myObject = new Entity();
 // Add our new animation. Since it's named "default" it will replace the existing auto-created "default" animation
 myObject.AddAnimation(movement);
 ```
+
+Next, read through [this](https://github.com/Thraka/SadConsole/wiki/Displaying-entities-on-a-console-ViewArea) tutorial to understand how to draw an entity with a console.
