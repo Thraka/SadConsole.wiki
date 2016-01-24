@@ -169,6 +169,6 @@ Now run the project and you'll get a simple window with **Hello world** written 
 
 We've initialized MonoGame, configured SadConsole, and displayed a simple console with some character data. Pretty simple huh? A few lines of code and we're off and running.
 
-In the [next step](Roguelike Tutorial Part 1) of the tutorial we'll create our own custom console and display a player character on it.
+In the [next step](Roguelike Tutorial Part 2) of the tutorial we'll create our own custom console and display a player character on it.
 
 [Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%201.zip?raw=true)
