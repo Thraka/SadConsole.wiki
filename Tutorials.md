@@ -8,6 +8,8 @@ This page links to all the tutorials provided by this wiki.
 
 [How to Draw on a Console](How to Draw on a Console)
 
+[Display an entity on a scrollable console](Displaying entities on a console ViewArea]
+
 ## Roguelike Tutorials
 
 [Part 1 - Creating a new SadConsole project](Roguelike Tutorial Part 1)
