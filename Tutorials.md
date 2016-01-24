@@ -1,5 +1,7 @@
 This page links to all the tutorials provided by this wiki.
 
+[Create a new project with NuGet](NuGet Starter)
+
 [How to Create and Print on a Console](How to Create and Print on a Console)
 
 [How to Change the Cell Size of a Console](How to Change the Cell Size of a Console)
