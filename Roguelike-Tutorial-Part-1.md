@@ -1,7 +1,10 @@
+# Part 1 - Create our SadConsole project
+
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
 
 ##### Tutorial index
-- Part 1
+- **Part 1**
+- [Part 2](Roguelike Tutorial Part 2)
 - More coming soon...
 
 ## Create the SadConsole project
@@ -166,6 +169,6 @@ Now run the project and you'll get a simple window with **Hello world** written 
 
 We've initialized MonoGame, configured SadConsole, and displayed a simple console with some character data. Pretty simple huh? A few lines of code and we're off and running.
 
-In the next step (coming soon) of the tutorial we'll create our own custom console and display a player character on it.
+In the [next step](Roguelike Tutorial Part 1) of the tutorial we'll create our own custom console and display a player character on it.
 
 [Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%201.zip?raw=true)
