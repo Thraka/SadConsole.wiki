@@ -1,6 +1,6 @@
 A console uses a collection of rectangles which determines the position and size of each cell when rendering. Normally, when you set the `Console.Font` property to a font the collection of rendering rectangles is recalculated and the `Console.CellSize` property is changed to match the Font. 
 
-You can change the rendering size of each cell by setting the **Console.CellSize** property to a new point representing the width and height of the cell.
+You can change the rendering size of each cell by setting the `Console.CellSize` property to a new point representing the width and height of the cell.
 
 >**Warning**  
 If you set the `Console.Font` property after you have resized the console cells, the cell size will reset.
