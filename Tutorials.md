@@ -8,7 +8,7 @@ This page links to all the tutorials provided by this wiki.
 
 [How to Draw on a Console](How to Draw on a Console)
 
-[Display an entity on a scrollable console](Displaying entities on a console ViewArea]
+[Display an entity on a scrollable console](Displaying entities on a console ViewArea)
 
 ## Roguelike Tutorials
 
