@@ -9,6 +9,9 @@ Read up on the [Tutorials](Tutorials) provided here which will walk you through 
 ### Getting Started
 SadConsole is pretty simple to get up and running. If you're working with the starter project included in the source code, you can tweak that to test out engine features. However, if you are starting with a new MonoGame or XNA project, you must follow these steps to integrate SadConsole:
 
+>**TIP**  
+Check out the [NuGet starter](NuGet-Starter) instructions if you don't have MonoGame installed. 
+
 1. After creating a new project, open the game1.cs or game1.vb source code file
 2. Build the project so the bin\debug or bin\release folders are created
 3. Copy the font definition file and the font graphics file to the build directory
@@ -21,7 +24,7 @@ Before anything can be done with SadConsole, the main engine must be initialized
 
 At least one font file must be loaded into the engine as the default font. A font is a set of cells representing every character used by your game. The following example overrides the Initialize() method on a Game class:
 
-```C#
+```csharp
 protected override void Initialize()
 {
     SadConsole.Engine.Initialize(GraphicsDevice);
@@ -49,7 +52,7 @@ protected override void Initialize()
 #### Update
 The Update method of the Game class allows SadConsole to read the mouse and keyboard input devices as well as update any logic behind the scenes of the consoles the engine knows about.
 
-```C#
+```chsarp
 protected override void Update(GameTime gameTime)
 {
     SadConsole.Engine.Update(gameTime, this.IsActive);
@@ -60,7 +63,8 @@ protected override void Update(GameTime gameTime)
 
 #### Draw
 The Draw method of the Game class allows SadConsole to render the SadConsole.Engine.ConsoleRenderStack consoles. When you create a console, you generally will be adding it to the ConsoleRenderStack.
-```C#
+
+```csharp
 protected override void Draw(GameTime gameTime)
 {
     GraphicsDevice.Clear(Color.Black);
