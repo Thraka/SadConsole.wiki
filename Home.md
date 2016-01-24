@@ -1,5 +1,3 @@
-See [Change History](Change-History) for a version history of the engine.
-
 See the [Terminology](Terminology) page for help understanding some of the terms used by the wiki.
 
 Check the [Engine Concepts](Engine Concepts) page to learn how pieces of SadConsole work.
