@@ -4,7 +4,8 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 
 ##### Tutorial index
 - **Part 1**
-- [Part 2](Roguelike Tutorial Part 2)
+- [Part 2 - Doing more with our console](Roguelike Tutorial Part 2)
+- [Part 3 - Building the dungeon screen](Roguelike Tutorial Part 3)
 - More coming soon...
 
 ## Create the SadConsole project
