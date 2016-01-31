@@ -9,10 +9,10 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 - More coming soon...
 
 ## Create the SadConsole project
-You need to create a new blank .NET project in Visual Studio. You can use C# or VB.NET and probably any other .NET compatible language. This tutorial will use C#.
+You need to create a new blank .NET project in [Visual Studio](https://www.visualstudio.com/products/visual-studio-community-vs). You can use C# or VB.NET and probably any other .NET compatible language. This tutorial will use C#.
 
 1. Create a new Empty Project (of your language choice)
-    This creates a project that has little-to-no references on external libraries and doesn't provide a default code file.
+    This creates a project that has little-to-no references on external libraries and doesn't create a default code file.
 
 2. Right-click on the project that was created and click **Manage NuGet Packages...**
 
