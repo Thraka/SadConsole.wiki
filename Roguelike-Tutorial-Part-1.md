@@ -133,6 +133,16 @@ With an empty project that you can now compile and run (does nothing but start a
     SadConsole.Engine.DefaultFont.ResizeGraphicsDeviceManager(graphics, width, height, 0, 0);
     ```
 
+    One last thing is that we need to clear the screen every frame. Add this override to the class.
+
+    ```csharp
+    protected override void Draw(GameTime gameTime)
+    {
+        GraphicsDevice.Clear(Color.Black);
+        base.Draw(gameTime);
+    }
+    ```
+
 6. Back in the *Program.cs* file, you need to have MonoGame run our game class.
 
     ```csharp
