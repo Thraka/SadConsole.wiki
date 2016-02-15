@@ -6,6 +6,7 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 - [Part 1 - Create our SadConsole project](Roguelike Tutorial Part 1)
 - [Part 2 - Doing more with our console](Roguelike Tutorial Part 2)
 - **Part 3**
+- [Part 4 - Dungeon control](Roguelike Tutorial Part 4)
 - More coming soon...
 
 ## Building the dungeon screen
@@ -294,6 +295,6 @@ GameWorld.Start();
 
 In this tutorial we grouped multiple consoles together with a `ConsoleList`. We also used the `CellRenderer` to just draw some characters on the screen without the extra overhead of the `Console` type. 
 
-Another important thing we did was start the `GameWorld` class to hold all of the game state information. In the next step (coming soon) of the tutorial we'll start building map data and rendering it to the screen.
+Another important thing we did was start the `GameWorld` class to hold all of the game state information. In the [next step](Roguelike Tutorial Part 4) of the tutorial we'll start building map data and rendering it to the screen.
 
 [Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%203.zip?raw=true)
