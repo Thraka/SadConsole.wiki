@@ -15,7 +15,7 @@ When you used New Project and created a MonoGame project, MonoGame created all o
 The [root of the wiki](https://github.com/Thraka/SadConsole/wiki) provides the code for these steps.
 
 ### From a new .NET project
-When you create a [new .NET project](#create-a-new-project), and add the [SadConsole NuGet Package](https://www.nuget.org/packages/EdCanHack.SadConsole.Platforms.Windows.Core/), you must modify it to initialize MonoGame and SadConsole.
+When you create a [new .NET project](#create-a-new-project), and add the [SadConsole NuGet Package](https://www.nuget.org/packages/EdCanHack.SadConsole.Core/), you must modify it to initialize MonoGame and SadConsole.
 
 1. Create or update the `program.cs` file:
 
@@ -139,7 +139,7 @@ This file contains the initialization code required for MonoGame. In it, the Sad
 If you're creating a new project from scratch, the best way would be to:
 
 1. Create a new **Windows/Classic Desktop/Empty Project** project type.
-2. Add the [SadConsole Core NuGet package](https://www.nuget.org/packages/EdCanHack.SadConsole.Platforms.Windows.Core/).
+2. Add the [SadConsole Core NuGet package](https://www.nuget.org/packages/SadConsole.Core/).
 2. In the project properties, set the **Output type** to **Windows Application**.
 3. In the project properties, make sure the **Startup object** is set to your `Program` class.
 4. Follow the directions [above](#from-a-new-net-project)
