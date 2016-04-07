@@ -15,3 +15,5 @@ This page links to all the tutorials provided by this wiki.
 * [Part 1 - Creating a new SadConsole project](Roguelike Tutorial Part 1)
 * [Part 2 - Doing more with our console](Roguelike Tutorial Part 2)
 * [Part 3 - Building the dungeon screen](Roguelike Tutorial Part 3)
+* [Part 4 - Dungeon control](Roguelike Tutorial Part 4)
+* [Part 5 - Sight and Field of View](Roguelike Tutorial Part 5)
