@@ -7,6 +7,7 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 - [Part 2 - Doing more with our console](Roguelike Tutorial Part 2)
 - [Part 3 - Building the dungeon screen](Roguelike Tutorial Part 3)
 - **Part 4**
+- [Part 5 - Sight and Field of View](Roguelike Tutorial Part 5)
 - More coming soon...
 
 ## Get started
