@@ -1,3 +1,4 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
 
 # Part 2 - Doing more with our console
 

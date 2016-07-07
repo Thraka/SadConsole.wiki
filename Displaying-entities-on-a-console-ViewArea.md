@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 The `ViewArea` property on a `Console` allows you to only display a small section of the console. This way you can have a giant console that is bigger than the game window and allows you to scroll around. This is very useful for a console that represents the map or play area.
 
 Here is an example (click on the screenshot) of a console with a bunch of random characters and colors. The console is 1000x1000 but the view area is only 80x24 and it can be scrolled.

@@ -25,22 +25,10 @@ At least one font file must be loaded into the engine as the default font. A fon
 ```csharp
 protected override void Initialize()
 {
-    SadConsole.Engine.Initialize(GraphicsDevice);
+    var firstConsole = SadConsole.Engine.Initialize(this, graphics, "IBM.font", 80, 60);
 
-    // Load a font from the current directory
-    using (var stream = System.IO.File.OpenRead("IBM.font"))
-        SadConsole.Engine.DefaultFont = SadConsole.Serializer.Deserialize<Font>(stream);
-
-    // Use the font to resize the game window to be 80x30 cells.
-    font.ResizeGraphicsDeviceManager(graphics, 80, 30, 0, 0);
-
-    // Create a console list and set it as the default
-    var consoles = new SadConsole.Consoles.ConsoleList();
-    SadConsole.Engine.ConsoleRenderStack = consoles;
-
-    //
-    // This is where you would add any console instances to the ConsoleList. 
-    //
+    // Initialization always creates a console ready and rendered.
+    firstConsole.FillWithRandomGarbage();
 
     // Finish initialization.
     base.Initialize();

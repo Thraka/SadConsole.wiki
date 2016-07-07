@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 Entities provide a simple way to create an animated console. Entities are very similar to consoles, but they have a different focus. Where a console provides features related to typing, mouse handling, and a virtual cursor, the entity type provides simple animation management. By default, the entity type doesn't do anything with the keyboard or mouse. You can create a derived class though and implement the handlers with your own logic.
 
 # Animation

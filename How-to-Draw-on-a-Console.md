@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 Really, you don't draw to a console. The console object only lets you render and use the keyboard/mouse. All drawing is done on a CellSurface object, which the Console has access to through the Console.CellData property.
 
 The CellSurface is broken up into multiple cells, all arranged in a grid. Each cell can change its foreground and background color, and the character it is currently showing. The CellSurface provides many helpful methods for changing each cell. Here are some examples:

@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 Because of the way the system works, you use tilesets that map to character codes. Therefore, the tileset you use is a set of indexed graphics or, as is the default with SadConsole, a tileset of font characters.
 
 ![font sample](https://github.com/Thraka/SadConsole/blob/gh-pages/images/font-sample.png)

@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 ##### Engine
 The engine component is the core piece of the engine. It manages the rendering and update logic for all consoles. It also handles all the keyboard and mouse input processing. All consoles that want to be rendered and processed must be added to the engine.
 

@@ -1,3 +1,5 @@
+>**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+
 The *SadConsole.Engine* static class processes input for the entire SadConsole framework. At this point, it only includes the **Keyboard** and **Mouse** inputs, **Controller** support has not been implemented yet. Processing for input happens in the `Engine.Update(GameTime, bool)` method. 
 
 When the mouse and keyboard information is sent to a console, the *SadConsole.Console.ProcessMouse(SadConsole.Input.MouseInfo)* and the *SadConsole.Console.ProcessKeyboard(SadConsole.Input.KeyboardInfo)* methods will be called, respectively. Each console can indicate if it wants to process the mouse and keyboard input. These two properties, `SadConsole.Console.CanUseKeyboard` and `SadConsole.Console.CanUseMouse`, default to `False`. Regardless of the **Console** settings though, if the Engine's mouse or keyboard processing is turned off, the console will never have these methods called.
