@@ -1,5 +1,3 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
-
 Because of the way the system works, you use tilesets that map to character codes. Therefore, the tileset you use is a set of indexed graphics or, as is the default with SadConsole, a tileset of font characters.
 
 ![font sample](https://github.com/Thraka/SadConsole/blob/gh-pages/images/font-sample.png)
@@ -12,7 +10,7 @@ This is how you write to the console. The `0` character on the keyboard is chara
 
 # Change the font of a console
 
-Each `Console` actually uses the `CellData` property as it's source of character and color information. The console uses this information along with the the `Font` property. The `Font` property determines how each character is supposed to look. After you've loaded a font, you can easily use that font with any console.
+Each `Console` actually uses the `TextSurface` property as it's source of character, color, and font information. The `TextSurface.Font` property determines how each character is supposed to look. After you've loaded a font, you can easily use that font with any console.
 
 Create a new console (10x10) which automatically uses the font assigned to the `SadConsole.Engine.DefaultFont` property. 
 
@@ -20,17 +18,20 @@ Create a new console (10x10) which automatically uses the font assigned to the `
 var myConsole = new SadConsole.Consoles.Console(10, 10);
 ```
 
-Load a new font.
+Load a new font with `SadConsole.Engine.LoadFont`. This adds the font into the system so that any console or text surface that is loaded can find the font.
 
 ```csharp
-SadConsole.Font font;
-
-using (var stream = System.IO.File.OpenRead("Fonts/Cheepicus12.font"))
-    font = SadConsole.Serializer.Deserialize<SadConsole.Font>(stream);
+SadConsole.FontMaster fontMaster = SadConsole.Engine.LoadFont("filename.font");
 ```
 
-Set the console to the new font.
+Set the font on the text surface that the console is using to the new font.
 
 ```csharp
-myConsole.Font = font;
+myConsole.TextSurface.Font = fontMaster.GetFont(SadConsole.Font.FontSizes.One);
+```
+
+You can use a double sized font (x2 on both axis) by changing the `GetFont` call.
+
+```csharp
+myConsole.TextSurface.Font = fontMaster.GetFont(SadConsole.Font.FontSizes.Two);
 ```
