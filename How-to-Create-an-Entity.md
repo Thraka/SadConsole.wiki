@@ -1,49 +1,59 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
+The `SadConsole.Game.GameObject` type (provided by the [SadConsole.GameHelpers](https://www.nuget.org/packages/SadConsole.GameHelpers/) nuget package) provides a simple way to track text objects. 
 
-Entities provide a simple way to create an animated console. Entities are very similar to consoles, but they have a different focus. Where a console provides features related to typing, mouse handling, and a virtual cursor, the entity type provides simple animation management. By default, the entity type doesn't do anything with the keyboard or mouse. You can create a derived class though and implement the handlers with your own logic.
+Game objects are very similar to consoles, but they have a different focus. Where a console provides features related to typing, mouse handling, and a virtual cursor, the `GameObject` type provides simple animation management. By default, the game object type doesn't do anything with the keyboard or mouse. You can create a derived class though and implement the handlers with your own logic.
 
 # Animation
-As stated above, the entity type (_SadConsole.Entities.Entity_) provides a way to animate a console. It does this by having many CellSurfaces and changing which is the active (drawn) surface at any given time. The entity type can have many animations added to it, and an animation can have multiple frames.
+The game object presents a single animation to the screen when rendered. The `GameObject.Animation` property is the `SadConsole.Consoles.AnimatedTextSurface` type. The animation defines the size of the game object.
 
 ## Frames
-On the animation type (_SadConsole.Entities.Animation_) you can configure the total time for the animation to play, and each frame of the animation. The animation is created with a specific width and height. Then you use the animation type to create a frame (_SadConsole.Entities.Frame_) by  calling the _CreateFrame()_ method on the animation instance.
+The animation is used to create individual frames. When you call the `AnimatedTextSurface.CreateFrame` method, you're returned a `SadConsole.Consoles.TextSurfaceBasic` type which represents the surface array of cells. You can modify the cells individually or you can provide that frame to a `SadConsole.Consoles.SurfaceEditor` type for helpful editing methods (SetBackground, Print, SetGlyph, etc).
 
-The frame instance created by the animation is a _CellSurface_ that you draw to. As the animation plays, it changes which is the current frame and therefore when the entity is rendered, the current animation's frame is rendered to the screen. 
+The total amount of time it takes to play all frames is in seconds and is set on the `AnimatedTextSurface.AnimationDuration` property. 
 
 # Example
-The following example demonstrates how to create a basic animation and add it to an entity. It doesn't draw on the frames though, you would have to do that yourself.
+The following example demonstrates how to create a basic animation and add it to an game object. The animation is text that moves down the object.
 
+First, declare a variable to hold our game object.
 ```C#
-// Name of animation and the size of the frames (9x9 chosen so that we have a true center cell located at 5,5)
-// By using the name of "default" we ensure that this animation is automatically rendered when the entity is.
-// An entity always has an animation named "default" and if we used a different name, we would have to set that animation as the current.
-Animation movement = new Animation("default", 9, 9);
-
-// Total time of the animation set to one second
-movement.AnimationDuration = 1f;
-
-// Set the center of the animation. The animation is rendered on the location of the entity at this location.
-movement.Center = new Point(5, 5);
-
-// This creates a frame that matches the dimensions of the animation and automatically adds the frame to the animation collection. 
-// Right now the Frame type just inherits from CellSurface and doesn't add anything to it.
-Frame frame = movement.CreateFrame();
-
-// Do all your drawing for the frame here
-
-// Create more frames.... draw on frames... once done...
-            
-// Create the entity that hosts the animation
-Entity myObject = new Entity();
-
-// if you are using a different font than the engine default, set it.
-//myObject.Font = newFont;
-
-// If you are trying to get this entity to match a cell-resized console, make sure to set the cell size to match that console:
-//myObject.CellSize = myConsole.CellSize;
-
-// Add our new animation. Since it's named "default" it will replace the existing auto-created "default" animation
-myObject.AddAnimation(movement);
+private SadConsole.Game.GameObject fallingText;
 ```
 
-Next, read through [this](https://github.com/Thraka/SadConsole/wiki/Displaying-entities-on-a-console-ViewArea) tutorial to understand how to draw an entity with a console.
+Next, initialize the game object, create an animation, attach the animation to the game object, and position the game object.
+
+```C#
+fallingText = new SadConsole.Game.GameObject(SadConsole.Engine.DefaultFont);
+
+// Height of 5, one line for each frame
+var textAnimation = new SadConsole.Consoles.AnimatedTextSurface("default", 14, 5, SadConsole.Engine.DefaultFont);
+var editor = new SadConsole.Consoles.SurfaceEditor(new SadConsole.Consoles.TextSurface(1, 1, SadConsole.Engine.DefaultFont));
+
+for (int line = 0; line < 5; line++)
+{
+    var frame = textAnimation.CreateFrame();
+    editor.TextSurface = frame;
+    editor.Fill(Color.Purple, Color.DarkGray, 0, null);
+    editor.Print(1, line, "Hello World!");
+}
+
+textAnimation.AnimationDuration = 2;
+textAnimation.Repeat = true;
+
+textAnimation.Start();
+
+fallingText.Animation = textAnimation;
+fallingText.Position = new Point(1, 1);
+```
+
+During each update and render pass, you need to call `GameObject.Update` and `GameObject.Render`. You could do this in a derived console that overrides the render and update methods.
+
+```C#
+fallingText.Update();
+```
+
+and
+
+```C#
+fallingText.Render();
+```
+
+Next, read through [this](Displaying entities on a console viewarea) tutorial to understand how to draw an entity with a console.

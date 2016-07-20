@@ -1,55 +1,38 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
-
 A console that you use in your program can be created in three ways:
 
-1. Creating a new instance of the default console class.
+1. Create a new instance of the default console class.
 2. Loading a previously saved console.
-3. Creating a new derived console class.
+3. Create a new derived console class.
 
-As always, before a console can be displayed, it must be added to the **SadConsole.Engine.ConsoleRenderStack** console list.
+Before a console can be displayed, it must be added to the **SadConsole.Engine.ConsoleRenderStack** console list.
 
-#### Using the default console class
+## Using the default console class
 When you create a **SadConsole.Consoles.Console** class instance, you are getting all of the basic functionality by default. However, the console will be blank, and you will need to configure it piece-by-piece. This means that you will have to print all of the things you want on the console every time you create it. This may work well for prototyping a design of some sort, but it doesn't really give you anything reusable.
 
 The following example shows the basic steps to create a console that has some text on it.
+
 ```C#
 Console defaultConsole = new Console(80, 25);
 defaultConsole.VirtualCursor.IsVisible = true;
-defaultConsole.CanUseKeyboard = true;
-defaultConsole.CellData.Print(0, 0, "WELCOME TO THE CONSOLE - PLEASE BEGIN TYPING");
+defaultConsole.Print(0, 0, "WELCOME TO THE CONSOLE - PLEASE BEGIN TYPING");
 defaultConsole.VirtualCursor.Position = new Point(0, 2);
 ```
 
-#### Loading a previously saved console
+## Loading a previously saved console
 Saving and loading a console on the Windows platform is pretty simple. With only two lines of code, you can load and save your console. This lets you either design a console by hand, or through the SadConsole editor. The benefit of this is that you only have to design your console once, and then you can load it into multiple console instances, or just a single console instance.
 
 The following code demonstrates how to load an entire console from a file.
-```C#
-Console defaultConsole;
 
-using (var stream = System.IO.File.OpenRead("mysavedconsole.console"))
-    defaultConsole = SadConsole.Serializer.Deserialize<Console>(stream);
+```C#
+Console defaultConsole = SadConsole.Consoles.Console.Load("mysavedconsole.console");
 ```
 
-Since the console and the cell data that the console renders are separate, this allows you to save and load a **CellSurface** individually. You can have multiple sets of cell data and show them at will on any console. Your console can still be loaded from file, which will save its default settings such as allowing keyboard input.
-
-This example loads a console and the cell data from a file separately.
-```C#
-Console defaultConsole;
-
-using (var stream = System.IO.File.OpenRead("mysavedconsole.console"))
-    defaultConsole = SadConsole.Serializer.Deserialize<Console>(stream);
-
-using (var stream = System.IO.File.OpenRead("savedcelldata.cells"))
-    defaultConsole.CellData = SadConsole.Serializer.Deserialize<CellSurface>(stream);
-```
-
-#### Creating a new console type
+## Creating a new console type
 If you want to create a console that is consistently created the same every time it is instantiated, you should create a newly derived type. You can hard code size, behavior settings, or even the look of the console.
 
 This example creates a console that has a border applied to it.
 
-###### Derived Class
+#### Derived Class
 ```C#
 namespace StarterProject.CustomConsoles
 {
@@ -61,9 +44,11 @@ namespace StarterProject.CustomConsoles
 
     class BorderedConsole: Console
     {
-        public BorderedConsole(int width, int height)
-            : base(width, height)
+        public BorderedConsole()
+            : base(80, 25)
         {
+            this.IsVisible = false;
+
             // Get the default box shape definition. Defines which characters to use for the box.
             SadConsole.Shapes.Box box = SadConsole.Shapes.Box.GetDefaultBox();
 
@@ -72,18 +57,39 @@ namespace StarterProject.CustomConsoles
             box.BorderBackground = Color.White;
             box.FillColor = Color.White;
             box.Fill = true;
-            box.Width = width;
-            box.Height = height;
+            box.Width = textSurface.Width;
+            box.Height = textSurface.Height;
             
             // Draw the box shape onto the CellSurface that this console is displaying.
-            box.Draw(this.CellData);
+            box.Draw(this);
+
+            this.Print(3, 1, "Shapes are easily created with only a few lines of code");
+
+            // Get a circle
+            SadConsole.Shapes.Circle circle = new SadConsole.Shapes.Circle();
+            circle.BorderAppearance = new CellAppearance(Color.YellowGreen, Color.White, 57);
+            circle.Center = new Point(60, 13);
+            circle.Radius = 10;
+
+            circle.Draw(this);
+
+            // Now time to make a line
+            SadConsole.Shapes.Line line = new SadConsole.Shapes.Line();
+            line.StartingLocation = new Point(10, 10);
+            line.EndingLocation = new Point(45, 18);
+            line.UseEndingCell = false;
+            line.UseStartingCell = false;
+            line.CellAppearance = new Cell { Foreground = Color.Purple, Background = Color.White, GlyphIndex = 88 };
+
+            line.Draw(this);
+
         }
 
     }
 }
 ```
 
-###### Class Usage
+#### Class Usage
 ```C#
 BorderedConsole console = new BorderedConsole(80, 25);
 SadConsole.Engine.ConsoleRenderStack.Add(console);

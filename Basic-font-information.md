@@ -8,6 +8,19 @@ Each graphical font has a special config file that tells SadConsole how to read 
 
 This is how you write to the console. The `0` character on the keyboard is character code 48, which also happens to be the index in the font file that character `0` is placed. By default, all of the characters represented in the font file are placed in their matching character index. Character `A` (code 65) is placed at index 65, while character `z` (code 122) is placed at index 122, and so on.
 
+## FontMaster
+
+When a font is loaded, a `SadConsole.FontMaster` object is created. This is used to generate font objects used throughout SadConsole. There are 6 sizes of fonts per font master, each relative to the existing font.
+
+- Quarter
+- Half
+- One
+- Two
+- Three
+- Four
+
+For example, if you have a font is made up of *4x8* characters and you generate a *Two* variation of the font, the rendering output will display the characters `size * 2.0` the original, *8x16* in size. If you generate a *Quarter* variation of that font, you would end up with `size * 0.25` the original, *1x4* in size.
+
 # Change the font of a console
 
 Each `Console` actually uses the `TextSurface` property as it's source of character, color, and font information. The `TextSurface.Font` property determines how each character is supposed to look. After you've loaded a font, you can easily use that font with any console.
