@@ -1,5 +1,3 @@
-See the [Terminology](Terminology) page for help understanding some of the terms used by the wiki.
-
 Check the [Engine Concepts](Engine Concepts) page to learn how pieces of SadConsole work.
 
 Read up on the [Tutorials](Tutorials) provided here which will walk you through doing various tasks with SadConsole.

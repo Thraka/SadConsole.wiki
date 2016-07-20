@@ -2,13 +2,13 @@ This page links to all the tutorials provided by this wiki.
 
 [Create a new project with NuGet](NuGet Starter)
 
-[How to Create and Print on a Console](How to Create and Print on a Console)
+[How to Create a Console](How to Create and Print on a Console)
 
 [How to Change the font size of a consle](Basic font information#change-the-font-of-a-console)
 
 [How to Draw on a Console](How to Draw on a Console)
 
-[Display an entity on a scrollable console](Displaying entities on a console ViewArea)
+[Introduction to game objects](How to create a gameobject).
 
 ## Roguelike Tutorials
 
