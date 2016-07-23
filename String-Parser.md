@@ -2,7 +2,7 @@ When you use the `SurfaceEditor` (or a `Console`) and print, the string is sent 
 
 ## Commands
 
-SadConsole provides 3 out of the box commands.
+SadConsole provides 4 out of the box commands.
 
 | Command   | Format                                                     | Description                          |
 | --------- | ---------------------------------------------------------- | ------------------------------------ |
