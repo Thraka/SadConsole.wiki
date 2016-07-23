@@ -8,7 +8,8 @@ SadConsole provides 3 out of the box commands.
 | --------- | ---------------------------------------------------------- | ------------------------------------ |
 | r,recolor | `[c:r f|b:rgb|rgba|named color|default[:count]]`           | Recolor the foreground or background |
 | m,mirror  | `[c:r 0|1|2|None|FlipHorizontally|FlipVertically[:count]]` | Set SpriteEffect (mirroring)         |
-| u,undo    | `[c:undo [count:f|b|g|e|m|a]]`                             | Remove the last command              | 
+| u,undo    | `[c:undo [count:f|b|g|e|m|a]]`                             | Remove the last command              |
+| b,blink   | `[c:b [count:speed]]`                                      | Blinks a set of characters           | 
 
 A command is built with this string format: `[c:{command} {parameters}]`
 
@@ -70,6 +71,23 @@ Examples
 | `[c:u 2:f]`  | Removes the last two foreground commands. |
 | `[c:u 99:a]` | Most likely will remove every command. |
 
+#### Undo
+Syntax: `[c:b [count:speed]`
+
+| Parameter Position | Optional | Description |
+| ------------------ | -------- | ----------- |
+| 1                  | True     | Count of glyphs to blink. |
+| 2                  | False*   | Speed of the blink. Default is 0.35 in seconds. |
+
+*Parameter 2 is required if parameter 1 is provided.
+
+Examples
+
+| String         | Description                 |
+| -----------    | --------------------------- |
+| `[c:b]`        | Blinks the rest of the string.     |
+| `[c:b 2:0.35]` | Blinks the next two characters at the default speed. |
+
 ## Create a command
 
 To add your own string parsing commands, you need to create a method to figure out which command to load, and then load that command. When the command parser processes a command, it will send the command string to the custom processor first. If a command is not returned (meaning you don't have a command for that string) the built in commands will be processed. This lets you do two things:
@@ -80,8 +98,8 @@ To add your own string parsing commands, you need to create a method to figure o
 The `SadConsole.ColoredString.CustomProcessor` static property is a `Func` you hook to process commands. The signature looks like this:
 
 ```csharp
-ColoredString.ParseCommandBase CustomParseCommand(string command, string parameters, 
-                                                  ITextSurface surface, ColoredString.ParseCommandStacks commandStacks)
+ParseCommandBase CustomParseCommand(string command, string parameters, ColoredGlyph[] glyphString,
+                                    ITextSurface surface, SurfaceEditor editor, ParseCommandStacks commandStacks)
 {
     return null;
 }
@@ -89,9 +107,9 @@ ColoredString.ParseCommandBase CustomParseCommand(string command, string paramet
 
 **NOTE:** The surface that is passed to the method may be null. When null, this means that the string is being built outside of the print statement. 
 
-With the parser method declared, you can create a new command type based on the `SadConsole.ColoredString.ParseCommandBase` type. This has one important method, **Build**. The **Build** takes in a colored glyph and transforms it.
+With the parser method declared, you can create a new command type based on the `SadConsole.StringParser.ParseCommandBase` type. This has one important method, **Build**. The **Build** takes in a colored glyph and transforms it.
 
-The `CommandType` property must be set on the new command otherwise it won't be processed. There are 6 different types of valid commands.
+The `SadConsole.StringParser.CommandType` property must be set on the new command otherwise it won't be processed. There are 6 different types of valid commands.
 
 | Type         | Description |
 | ------------ | ---------- |
@@ -104,14 +122,15 @@ The `CommandType` property must be set on the new command otherwise it won't be 
 
 
 ```csharp
-class ParseCommandRetext : ColoredString.ParseCommandBase
+class ParseCommandRetext : ParseCommandBase
 {
     public ParseCommandRetext()
     {
         CommandType = ProcessType.Glyph; // If you dont set the type, the command will not be processed
     }
 
-    public override void Build(ref ColoredGlyph glyphState, int surfaceIndex, ITextSurface surface, ref int stringIndex, string processedString, ColoredString.ParseCommandStacks commandStack)
+    public override void Build(ref ColoredGlyph glyphState, ColoredGlyph[] glyphString, int surfaceIndex,
+                               ITextSurface surface, SurfaceEditor editor, ref int stringIndex, string processedString, ParseCommandStacks commandStack)
     {
         glyphState.Glyph = 'D';
     }
@@ -121,8 +140,8 @@ class ParseCommandRetext : ColoredString.ParseCommandBase
 This command doesn't take any parameters (we'll add that in a bit) and we still need to add it to the custom parser. Update the customer parser method.
 
 ```csharp
-ColoredString.ParseCommandBase CustomParseCommand(string command, string parameters, 
-                                                    ITextSurface surface, ColoredString.ParseCommandStacks commandStacks)
+ParseCommandBase CustomParseCommand(string command, string parameters, ColoredGlyph[] glyphString,
+                                    ITextSurface surface, SurfaceEditor editor, ParseCommandStacks commandStacks)
 {
     switch (command)
     {
@@ -141,7 +160,7 @@ We can trigger that command by sending a string through the print function: `con
 It's easy to add parameters for the command. It all comes down to (sometimes painful) string manipulation. This code modifies the retext command to require a character parameter and optional count.
 
 ```csharp
-class ParseCommandRetext : ColoredString.ParseCommandBase
+class ParseCommandRetext : ParseCommandBase
 {
     public int Counter;
     public char Glyph;
@@ -163,7 +182,8 @@ class ParseCommandRetext : ColoredString.ParseCommandBase
         CommandType = CommandTypes.Glyph;
     }
 
-    public override void Build(ref ColoredGlyph glyphState, int surfaceIndex, ITextSurface surface, ref int stringIndex, string processedString, ColoredString.ParseCommandStacks commandStack)
+    public override void Build(ref ColoredGlyph glyphState, ColoredGlyph[] glyphString, int surfaceIndex,
+                               ITextSurface surface, SurfaceEditor editor, ref int stringIndex, string processedString, ParseCommandStacks commandStack)
     {
         glyphState.Glyph = Glyph;
 
