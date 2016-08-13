@@ -2,7 +2,7 @@ This page is to help those who use the NuGet package for SFML. Check out the [ma
 
 >**IMPORTANT**  
 >SadConsole for SFML uses NuGet package [Graphnode.SFML.Net](https://www.nuget.org/packages/Graphnode.SFML.Net).  
->This project includes the SFML binaries for your convenience. You **MUST** target *x86* as your output binary, not ~~AnyCPU~~ or ~~x64~~. This is in your project **Properties** > **Build** > **General section** > **Platform target**. 
+>This project includes the SFML binaries for your convenience. If you get an error about "image format" you may need to change the build of your project to target *x86* as your output binary, not ~~AnyCPU~~ or ~~x64~~. This is in your project **Properties** > **Build** > **General section** > **Platform target**. 
 
 If you've already got an app loaded and just need the code for *program.cs* skip down to step 4.
 
