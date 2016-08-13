@@ -1,10 +1,19 @@
 This page links to all the tutorials provided by this wiki.
 
-[Create a new project with NuGet](NuGet Starter)
+## Getting started with projects
+
+* [New project for MonoGame (from a MonoGame template)](MonoGame Template)
+* [New project for MonoGame (from a blank-new project)](NuGet Starter MonoGame)
+* [New project for SFML](NuGet Starter SFML)
+
+## Basics
+
+>**NOTE**
+>Sorry, some tutorials may be out of date. They are currently being updated for the latest release of SadConsole.
 
 [How to Create a Console](How to Create and Print on a Console)
 
-[How to Change the font size of a consle](Basic font information#change-the-font-of-a-console)
+[How to Change the font size of a console](Basic font information#change-the-font-of-a-console)
 
 [How to Draw on a Console](How to Draw on a Console)
 
