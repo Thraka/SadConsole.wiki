@@ -253,7 +253,7 @@ public void MovePlayerBy(Point amount)
                                                 TextSurface.RenderArea.Width, TextSurface.RenderArea.Height);
 
         // If he view area moved, we'll keep our entity in sync with it.
-        playerEntity.PositionOffset = this.Position - TextSurface.RenderArea.Location;
+        playerEntity.RenderOffset = this.Position - TextSurface.RenderArea.Location;
     }
 }
 ```
