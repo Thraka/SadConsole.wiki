@@ -1,5 +1,3 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
-
 # Part 4 - Dungeon control
 
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
@@ -25,35 +23,39 @@ Add the following using statements
 ```csharp
 using SadConsole;
 using Microsoft.Xna.Framework;
-using SadConsole.Entities;
+using SadConsole.Game;
+using SadConsole.Consoles;
 ```
+
+You'll get an error. The `SadConsole.Game` namespace does not exist. We need to add reference to the [SadConsole.GameHelpers]() NuGet library. Add this NuGet package now. If you do not remember how to do that, check [Part 1](Roguelike Tutorial Part 1) and instead search for "sadconsole gamehelpers".
 
 And add the following constructor which will allow us to create the console to fit the screen and fit the bigger map that is behind the scenes.
 
 ```csharp
 public DungeonMapConsole(int viewWidth, int viewHeight, int mapWidth, int mapHeight): base()
 {
-    CellData = new CellSurface(mapWidth, mapHeight);
-    ViewArea = new Rectangle(0, 0, viewWidth, viewHeight);
+    TextSurface.RenderArea = new Rectangle(0, 0, viewWidth, viewHeight);
 }
 ```
 
 Add an entity to the class to represent the player on the screen.
 
 ```csharp
-private Entity playerEntity;
+GameObject playerEntity;
 
-public Entity Player { get { return playerEntity; } }
+public GameObject Player { get { return playerEntity; } }
 ```
 
-In the constructor of the class, setup the entity to show our standard **@** character for the player.
+In the constructor of the class, setup the entity to show our standard **@** character for the player. The `SadConsole.Game.GameObject` type uses an animation system to render to the screen. First we need to create the animation (which will only have a single frame) and then assign it to our game object.
 
 ```csharp
-playerEntity = new Entity();
-playerEntity.CurrentAnimation.Resize(1, 1);
-playerEntity.CurrentAnimation.CurrentFrame.SetCharacter(0, 0, '@');
-playerEntity.CurrentAnimation.CurrentFrame.SetForeground(0, 0, Color.Orange);
-playerEntity.CurrentAnimation.Commit();
+AnimatedTextSurface playerAnimation = new AnimatedTextSurface("default", 1, 1, Engine.DefaultFont);
+playerAnimation.CreateFrame();
+playerAnimation.CurrentFrame[0].Foreground = Color.Orange;
+playerAnimation.CurrentFrame[0].GlyphIndex = '@';
+
+playerEntity = new GameObject(Engine.DefaultFont);
+playerEntity.Animation = playerAnimation;
 
 playerEntity.Position = new Point(1, 1);
 ```
@@ -78,7 +80,7 @@ public override void Update()
 
 ### Add the console to the DungeonScreen
 
-In the *Consoles/DungeonScreen.cs* file, replace the declaration of the old ViewConsole variable and it's initialization with the following:
+In the *Consoles/DungeonScreen.cs* file, replace the declaration of the old `private Console ViewConsole` variable and it's initialization with the following:
 
 **Declaration**
 
@@ -106,14 +108,13 @@ We have no way to reposition the entity though, so before we write the keyboard 
 ```csharp
 public MovePlayerBy(Point amount)
 {
-    playerEntity.Position = position;
+    playerEntity.Position = playerEntity.Position + amount;
 }
 ```
 
 Now we have to tell SadConsole that we want our *Consoles/DungeonScreen.cs* console to specifically process keyboard input. Add the following code to the constructor.
 
 ```csharp
-CanUseKeyboard = true;
 SadConsole.Engine.ActiveConsole = this;
 ```
 
@@ -154,19 +155,6 @@ public override bool ProcessKeyboard(KeyboardInfo info)
 }
 ```
 
->**IMPORTANT**  
->If you've been following the code tutorials up until this point, part one should have had the following step. It does now, but you may need to add it.
->
->In the *MyGame.cs* code file, override the `Draw` method and make sure the screen gets cleared. Use this code.
->
->```csharp
->protected override void Draw(GameTime gameTime)
->{
->    GraphicsDevice.Clear(Color.Black);
->    base.Draw(gameTime);
->}
->```
-
 Run the game and move the player around with the cursor keys. Did it work well? No, it didn't. The player moves way too fast and it's hard to get the character to move a single space at a time. Also, the character doesn't stay in the map region. Let's fix that!
 
 
@@ -203,7 +191,7 @@ public override bool ProcessKeyboard(KeyboardInfo info)
 }
 ```  
 
-Run the code now and you'll see the character move space-by-space, however, there is an initial delay followed by a pretty fast repeat. Suitable for a command console where a person types in characters, not really suitable for the game. We can adjust the first delay and then how often it's repeated. Add this code to the constructor of the class.
+Run the code now and you'll see the character move space-by-space, however, there is an initial delay followed by a pretty fast repeat. Which works really well for a command prompt where a person types in characters, not really suitable for the game. We can adjust the first delay and then how often it's repeated. Add this code to the constructor of the *DungeonScreen.cs* class.
 
 ```csharp
 SadConsole.Engine.Keyboard.RepeatDelay = 0.07f;
@@ -214,7 +202,7 @@ Now run it and the character will move the way we expect. Obviously tweak these 
 
 ## Keeping the player on the map
 
->For the following steps we'll be working in the *DungeonMapConsole* class.
+>For the following steps we'll be working in the *DungeonMapConsole.cs* class.
 
 Currently the player entity will travel off of the map. We need to detect when the character is going to move out of the view area of the map console, scroll the map, and then reposition the character relative to how the map scrolled.
 
@@ -230,7 +218,7 @@ private void GenerateMap()
     for (int i = 0; i < mapWidth * mapHeight; i++)
     {
         if (random.NextDouble() < 0.1)
-            CellData[i].CharacterIndex = 22;
+            this[i].GlyphIndex = 22;
     }
 }
 ```
@@ -254,16 +242,18 @@ public void MovePlayerBy(Point amount)
     Point newPosition = playerEntity.Position + amount;
 
     // Check to see if the position is within the map
-    if (new Rectangle(0, 0, CellData.Width, CellData.Height).Contains(newPosition))
+    if (new Rectangle(0, 0, Width, Height).Contains(newPosition))
     {
         // Move the player
         playerEntity.Position += amount;
 
         // Scroll the view area to center the player on the screen
-        ViewArea = new Rectangle(playerEntity.Position.X - (ViewArea.Width / 2), playerEntity.Position.Y - (ViewArea.Height / 2), ViewArea.Width, ViewArea.Height);
+        TextSurface.RenderArea = new Rectangle(playerEntity.Position.X - (TextSurface.RenderArea.Width / 2), 
+                                                playerEntity.Position.Y - (TextSurface.RenderArea.Height / 2), 
+                                                TextSurface.RenderArea.Width, TextSurface.RenderArea.Height);
 
         // If he view area moved, we'll keep our entity in sync with it.
-        playerEntity.PositionOffset = this.Position - ViewArea.Location;
+        playerEntity.PositionOffset = this.Position - TextSurface.RenderArea.Location;
     }
 }
 ```
@@ -315,6 +305,7 @@ First, we'll need some class-scoped variables for holding map data. Add the foll
 
 ```csharp
 CellAppearance[,] mapData;
+RogueSharp.Map rogueMap;
 ```
 
 Next, replace the code in the `GenerateMap` method with the following steps.
@@ -323,11 +314,13 @@ Next, replace the code in the `GenerateMap` method with the following steps.
 private void GenerateMap()
 {
     // Create the map
-    RogueSharp.IMapCreationStrategy<RogueSharp.Map> mapCreationStrategy = new RogueSharp.RandomRoomsMapCreationStrategy<RogueSharp.Map>(CellData.Width, CellData.Height, 100, 15, 4);
+    RogueSharp.MapCreation.IMapCreationStrategy<RogueSharp.Map> mapCreationStrategy 
+        = new RogueSharp.MapCreation.RandomRoomsMapCreationStrategy<RogueSharp.Map>(Width, Height, 100, 15, 4);
+
     rogueMap = RogueSharp.Map.Create(mapCreationStrategy);
 
     // Create the local cache of map data
-    mapData = new CellAppearance[CellData.Width, CellData.Height];
+    mapData = new CellAppearance[Width, Height];
 
     // Loop through the map information generated by RogueSharp and create our cached visuals of that data
     foreach (var cell in rogueMap.GetAllCells())
@@ -338,12 +331,12 @@ private void GenerateMap()
             mapData[cell.X, cell.Y] = new MapObjects.Floor();
 
             // Copy the appearance we've defined for Floor or Wall or whatever, to the actual console data that is rendered
-            mapData[cell.X, cell.Y].CopyAppearanceTo(_cellData[cell.X, cell.Y]);
+            mapData[cell.X, cell.Y].CopyAppearanceTo(this[cell.X, cell.Y]);
         }
         else
         {
             mapData[cell.X, cell.Y] = new MapObjects.Wall();
-            mapData[cell.X, cell.Y].CopyAppearanceTo(_cellData[cell.X, cell.Y]);
+            mapData[cell.X, cell.Y].CopyAppearanceTo(this[cell.X, cell.Y]);
         }
     }
 
@@ -352,15 +345,18 @@ private void GenerateMap()
     // Position the player somewhere on a walkable square
     while (true)
     {
-        int x = random.Next(_cellData.Width - 1);
-        int y = random.Next(_cellData.Height - 1);
+        int x = random.Next(Width - 1);
+        int y = random.Next(Height - 1);
         if (rogueMap.IsWalkable(x, y))
         {
             playerEntity.Position = new Point(x, y);
 
             // Center the veiw area
-            ViewArea = new Rectangle(playerEntity.Position.X - (ViewArea.Width / 2), playerEntity.Position.Y - (ViewArea.Height / 2), ViewArea.Width, ViewArea.Height);
-            playerEntity.PositionOffset = this.Position - ViewArea.Location;
+            TextSurface.RenderArea = new Rectangle(playerEntity.Position.X - (TextSurface.RenderArea.Width / 2), 
+                                                    playerEntity.Position.Y - (TextSurface.RenderArea.Height / 2), 
+                                                    TextSurface.RenderArea.Width, TextSurface.RenderArea.Height);
+
+            playerEntity.RenderOffset = this.Position - TextSurface.RenderArea.Location;
 
             break;
         }
@@ -368,13 +364,30 @@ private void GenerateMap()
 }
 ```
 
-Next, when the player moves we need to see if the map position allows us to move on to it. Modify the `MovePlayerBy` method and add the a check on the `rogueMap` variable. This will be in addition tochecking if the new position the player moves to is within the bounds of the map.
+Next, when the player moves we need to see if the map position allows us to move on to it. Modify the `MovePlayerBy` method and add the a check on the `rogueMap` variable. This will be in addition to checking if the new position the player moves to is within the bounds of the map.
 
 ```csharp
-// Check to see if the position is within the map
-if (new Rectangle(0, 0, CellData.Width, CellData.Height).Contains(newPosition) 
-    && rogueMap.IsWalkable(newPosition.X, newPosition.Y))
+public void MovePlayerBy(Point amount)
 {
+    // Get the position the player will be at
+    Point newPosition = playerEntity.Position + amount;
+
+    // Check to see if the position is within the map
+    if (new Rectangle(0, 0, Width, Height).Contains(newPosition) 
+        && rogueMap.IsWalkable(newPosition.X, newPosition.Y))
+    {
+        // Move the player
+        playerEntity.Position += amount;
+
+        // Scroll the view area to center the player on the screen
+        TextSurface.RenderArea = new Rectangle(playerEntity.Position.X - (TextSurface.RenderArea.Width / 2), 
+                                                playerEntity.Position.Y - (TextSurface.RenderArea.Height / 2), 
+                                                TextSurface.RenderArea.Width, TextSurface.RenderArea.Height);
+
+        // If he view area moved, we'll keep our entity in sync with it.
+        playerEntity.RenderOffset = this.Position - TextSurface.RenderArea.Location;
+    }
+}
 ```
 
 ## Closing thoughts

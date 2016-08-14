@@ -1,5 +1,3 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
-
 # Part 5 - Sight and Field of View
 
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
@@ -15,61 +13,6 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 ## Get started
 
 Now that we have a map and movement for the player, we need to implement sight so that we can only show things that are visible to the player. This way, they will be exploring the map.
-
-## Upgrade to new versions of SadConsole, MonoGame, and RogueSharp
-
-SadConsole has a new NuGet package. By upgrading to this version, MonoGame will be updated for you. RogueSharp is now on version 3.0 while we were using 2.0.
-
-1. Right-click your project and select **Manage NuGet Packages...**
-
-2. On the **Installed** tab, uninstall **EdCanHack.SadConsole.Platforms.Windows.Core**
-
-    Or from the Package Manager Console in Visual Studio, run `Uninstall-Package EdCanHack.SadConsole.Platforms.Windows.Core`
-
-3. On the **Browse** tab, search for **SadConsole.Core** and install it.
-    
-    Or from the Package Manager Console in Visual Studio, run `Install-Package SadConsole.Core -Version 2.5.0`
-
-    >**Note**  
-    >This will update MonoGame to the version needed by SadConsole for you.
-    
-4. On the **Updates** tab, update RogueSharp to version 3.0.
-    
-    Or from the Package Manager Console in Visual Studio, run `Update-Package RogueSharp -Version 3.0`
-
-Unfortunately your project will no longer compile. This is because **RogueSharp** contains some breaking changes. We need to fix those.
-
-
-
-## Fix RogueSharp and SadConsole
-
-1. In *Consoles\\DungeonMapConsole.cs*  
-Find the **GenerateMap** method and change this (it should be the first line in the method)
-
-    From
-    ```
-    // Create the map
-    RogueSharp.IMapCreationStrategy<RogueSharp.Map> mapCreationStrategy = new RogueSharp.RandomRoomsMapCreationStrategy<RogueSharp.Map>(CellData.Width, CellData.Height, 100, 15, 4);
-    ```
-    
-    To
-    ```
-    // Create the map
-    RogueSharp.MapCreation.IMapCreationStrategy<RogueSharp.Map> mapCreationStrategy = new RogueSharp.MapCreation.RandomRoomsMapCreationStrategy<RogueSharp.Map>(CellData.Width, CellData.Height, 100, 15, 4);
-    ```
-
-2. In *Consoles\\MessagesConsole.cs*  
-There are two references of the same code you need to change:
-
-    From
-    ```
-    CellData.ShiftRowsDown(1);
-    ```
-    
-    To
-    ```
-    CellData.ShiftDown(1);
-    ```
 
 ## Update our map tile class
 
@@ -113,18 +56,18 @@ namespace RoguelikeGame.MapObjects
             };
         }
 
-        public virtual void RenderToCell(SadConsole.Cell sadConsoleCell, RogueSharp.Cell rogueSharpCell)
+        public virtual void RenderToCell(SadConsole.Cell sadConsoleCell, bool isFov, bool isExplored)
         {
-            // We'll add code later
+            // We'll add this code later
         }
+
 
         public virtual void RemoveCellFromView(SadConsole.Cell sadConsoleCell)
         {
-            // We'll add code later
+            // We'll add this code later
         }
     }
 }
-
 ```
 
 ### Apply cell effects
@@ -162,7 +105,7 @@ Done! Next we'll have the code for `RenderToCell` which is a little different. T
 5. If the cell is **not** in view and has **not** been explored, apply the `EffectHidden` to the cell.
 
 ```csharp
-public virtual void RenderToCell(SadConsole.Cell sadConsoleCell, RogueSharp.Cell rogueSharpCell)
+public virtual void RenderToCell(SadConsole.Cell sadConsoleCell, bool isFov, bool isExplored)
 {
     Appearance.CopyAppearanceTo(sadConsoleCell);
 
@@ -173,12 +116,12 @@ public virtual void RenderToCell(SadConsole.Cell sadConsoleCell, RogueSharp.Cell
         sadConsoleCell.Effect = null;
     }
             
-    if (rogueSharpCell.IsInFov)
+    if (isFov)
     {
         // Do nothing if it's in view, it's a normal colored square
         // You could do something later like check how far the cell is from the player and tint it
     }
-    else if (rogueSharpCell.IsExplored)
+    else if (isExplored)
     {
         sadConsoleCell.Effect = EffectSeen;
         sadConsoleCell.Effect.Apply(sadConsoleCell);
@@ -232,18 +175,24 @@ namespace RoguelikeGame.MapObjects
 
 Now we need to update the map generation code that used these tile classes. This is in *Consoles\DungeonMapConsole.cs*.
 
-First, change out the type of the `mapData` variable, and add a new local variable to the class.
+First, change out the type of the `mapData` variable, and add a new local variable to the class. We're converting the old `mapData` type from `CellAppearance` to `MapObjects.MapObjectBase`.
 
 ```csharp
 MapObjects.MapObjectBase[,] mapData;
-List<RogueSharp.Cell> previousFOV = new List<RogueSharp.Cell>();
+RogueSharp.FieldOfView rogueFOV;
+IReadOnlyCollection<RogueSharp.Cell> previousFOV = new List<RogueSharp.Cell>();
 ```
+
+>**TIP**  
+>The `IReadOnlyCollection` class is in the `System.Collections.Generic` namespace.
+
 
 Second, in the **GenerateMap** method change the following parts.
 
 1. At the start, under `rogueMap = RogueSharp.Map.Create(mapCreationStrategy)`, add
 
     ```csharp
+    rogueFOV = new RogueSharp.FieldOfView(rogueMap);
     mapData = new MapObjects.MapObjectBase[CellData.Width, CellData.Height];
     ```
     
@@ -258,13 +207,13 @@ Second, in the **GenerateMap** method change the following parts.
             mapData[cell.X, cell.Y] = new MapObjects.Floor();
 
             // Copy the appearance we've defined for Floor or Wall or whatever, to the actual console data that is rendered
-            mapData[cell.X, cell.Y].RenderToCell(_cellData[cell.X, cell.Y], cell);
+            mapData[cell.X, cell.Y].RenderToCell(this[cell.X, cell.Y], false, false);
         }
         else
         {
             rogueMap.SetCellProperties(cell.X, cell.Y, false, false);
             mapData[cell.X, cell.Y] = new MapObjects.Wall();
-            mapData[cell.X, cell.Y].RenderToCell(_cellData[cell.X, cell.Y], cell);
+            mapData[cell.X, cell.Y].RenderToCell(this[cell.X, cell.Y], false, false);
 
             // We're a wall, so we block LOS
             rogueMap.SetCellProperties(cell.X, cell.Y, false, cell.IsWalkable);
@@ -272,12 +221,10 @@ Second, in the **GenerateMap** method change the following parts.
     }
     ```
     
-3. Finally, in the code at the bottom where we find an open square for the player to start, add a call to `MovePlayerBy`  before the `break` of the `while` loop:
+3. Finally, in the code at the bottom where we find an open square for the player to start (the `while (true)` portion), add a call to `MovePlayerBy`  before the `break`:
 
     ```csharp
-    // Center the veiw area
-    ViewArea = new Rectangle(playerEntity.Position.X - (ViewArea.Width / 2), playerEntity.Position.Y - (ViewArea.Height / 2), ViewArea.Width, ViewArea.Height);
-    playerEntity.PositionOffset = this.Position - ViewArea.Location;
+    playerEntity.RenderOffset = this.Position - TextSurface.RenderArea.Location;
 
     // Trigger the FOV calculations for this spot
     MovePlayerBy(new Point(0, 0));
@@ -285,45 +232,38 @@ Second, in the **GenerateMap** method change the following parts.
     break;
     ```
 
-    We're adding this call (which is not going to move the player at all) this because we'll add FOV calculations whenever the player moves.
+    We're adding this call (which is not going to move the player at all) this will end up triggering our FOV calculations.
 
  
 ## Create FOV calculations
 
 RogueSharp provides a way to calculate the FOV given a location and radius. It takes into account what RogueSharp knows about the current map.
 
-We'll be working in the `MovePlayerBy` method.
-
-Now we'll add our FOV calcualtions. Inside but at the end of the `if` statement that checks if where the player moves is OK, after `playerEntity.PositionOffset = this.Position - ViewArea.Location;` add the following code.
+We'll be working in the `MovePlayerBy` method and we'll add our FOV calcualtions. Inside the `if` statement of this method, after the `playerEntity.PositionOffset = this.Position - ViewArea.Location;` line, add the following code.
 
 ```csharp
-// Calculate the new FOV
-rogueMap.ComputeFov(playerEntity.Position.X, playerEntity.Position.Y, 10, true);
-
 // Erase status on old FOV
 foreach (var cell in previousFOV)
-    mapData[cell.X, cell.Y].RemoveCellFromView(_cellData[cell.X, cell.Y]);
+    mapData[cell.X, cell.Y].RemoveCellFromView(this[cell.X, cell.Y]);
 
-// Cache the new FOV
-previousFOV = rogueMap.GetCellsInRadius(playerEntity.Position.X, playerEntity.Position.Y, 10).Where(c => c.IsInFov).ToList();
+// Calculate the new FOV
+previousFOV = rogueFOV.ComputeFov(playerEntity.Position.X, playerEntity.Position.Y, 10, true);
 
 // Set status on new FOV
 foreach (var cell in previousFOV)
 {
     rogueMap.SetCellProperties(cell.X, cell.Y, cell.IsTransparent, cell.IsWalkable, true);
-    mapData[cell.X, cell.Y].RenderToCell(_cellData[cell.X, cell.Y], rogueMap.GetCell(cell.X, cell.Y));
+    mapData[cell.X, cell.Y].RenderToCell(this[cell.X, cell.Y], true, rogueMap.GetCell(cell.X, cell.Y).IsExplored);
 }
 ```
 
 RogueSharp keeps map state within it's map class. The class knows about each tile on the map and has a flag for if the tile should be considered visible. Knowing this, let's examine what this code does.
 
-1. Calls to `rogueMap.ComputeFov` tells the map to mark tiles as "in FOV" or not, based on a given location, and how far from that location we can see.
+1. We erase all state about the old FOV tiles. We consider them explored, but not in view.
 
-2. Every tile we had previously (visually changed) as being in our field of view, we clear our visual modifications.
+2. The call to `rogueMap.ComputeFov` tells the map to figure out which tiles are in view, based on a given location, and how far from that location we can see.
 
-3. After we have (in step 1) calculated which map tiles are in view, we need to pull in all those tiles. This is done with a second calculation that actually just returns the tiles within a radius. We then filter those tiles based on if it was marked as in view or not.
-
-4. With our list of tiles, we tell the RogueSharp map that we consider these tiles as explored (seen) and then we call `RenderToCell` on our map data. This applies the appropriate effect to the cell. 
+4. With our list of tiles, we tell the RogueSharp map that we consider these tiles as explored (seen, by using the `SetCellProperties` call) and then we call `RenderToCell` on our map data. This applies the appropriate effect to the cell based on its state.
 
 Now when we run the game, we get the view we would normally expect.
 

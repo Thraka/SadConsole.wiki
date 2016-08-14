@@ -1,5 +1,3 @@
->**NOTE** This page was written for v2 of SadConsole and has not been reviewed for v3. Most likely things are out of date and incorrect.
-
 # Part 3 - Building the dungeon screen
 
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
@@ -41,14 +39,14 @@ public CharacterStatusPanel(int width, int height): base(width, height)
     // Draw the side bar
     SadConsole.Shapes.Line line = new SadConsole.Shapes.Line();
     line.EndingLocation = new Point(0, height - 1);
-    line.CellAppearance.CharacterIndex = 179;
+    line.CellAppearance.GlyphIndex = 179;
     line.UseEndingCell = false;
     line.UseStartingCell = false;
-    line.Draw(CellData);
+    line.Draw(this);
 }
 ```
 
-Create three fields for: 
+Create three class-level fields for: 
 
 1. The players name.
 2. The health of the player.
@@ -62,29 +60,32 @@ private int maxHealth;
 
 Create a method named `RedrawPanel` which will handle drawing the information about the character to the console. In this code sample I use the `SadConsole.ColoredString` class. Normally when you print to the console, you use the `Print` method which takes a string of text, and allows you to also set the foreground and background of that text. However, this can cause problems with your code when you print multiple strings of different colors to look like one long string of text.
 
-You normally have to print *text-a* and then count how big *text-a* was, and print *text-b* (with different color settings) where *text-a* ended. `ColoredString` really helps with this problem. You can turn any `string` into a `ColoredString` (providing the color information) and then easily concatenate all of the colored strings into a single colored string object to be printed. 
+As an example, you normally have to print *text-a* and then count how big *text-a* was, and print *text-b* (with different color settings) where *text-a* ended. `ColoredString` really helps with this problem. You can turn any `string` into a `ColoredString` (providing the color information) and then easily concatenate all of the colored strings into a single colored string object to be printed. 
 
 We'll use that for displaying the player's health while we use a normal string for the player's name.
 
 ```csharp
 private void RedrawPanel()
 {
-    CellData.Print(2, 2, characterName);
+    Print(2, 2, characterName);
 
     // Create a colored string that looks like 52/500
     SadConsole.ColoredString healthStatus = health.ToString().CreateColored(Color.LightGreen, Color.Black, null) +
                                             "/".CreateColored(Color.White, Color.Black, null) +
                                             maxHealth.ToString().CreateColored(Color.DarkGreen, Color.Black, null);
-            
+
     // Align the string to the right side of the console
-    CellData.Print(CellData.Width - 2 - healthStatus.ToString().Length, 2, healthStatus);
+    Print(Width - 2 - healthStatus.ToString().Length, 2, healthStatus);
 }
 ```
 
 > **TIP**  
 Add `using Microsoft.Xna.Framework;` to the code file to bring in access to the `Color` class. 
 
-Expose the `characterName`, `health`, and `maxHealth` variables through a property. These properties only need to suppor `set` as the console itself isn't the "source of truth" for the character information. Our console only represents the visual aspect of those things. In `set`, call our new `RedrawPanel` method so that the console is updated anytime we change information about the character.
+> **TIP**  
+See if you can simplify the code above using the new [SadConsole String Parser](String Parser). 
+
+Expose the `characterName`, `health`, and `maxHealth` variables through a property. These properties only need to support `set` as the console itself isn't the "source of truth" for the character information. Our console only represents the visual aspect of those things. In `set`, call our new `RedrawPanel` method so that the console is updated anytime we change information about the character.
 
 ```csharp
 public string CharacterName
@@ -117,13 +118,13 @@ To make sure our latest message is always on the top of the console, we'll leave
 ```csharp
 public void PrintMessage(string text)
 {
-    CellData.ShiftRowsDown(1);
+    ShiftDown(1);
     VirtualCursor.Print(text).CarriageReturn();
 }
 
 public void PrintMessage(ColoredString text)
 {
-    CellData.ShiftRowsDown(1);
+    ShiftDown(1);
     VirtualCursor.Print(text).CarriageReturn();
 }
 ```
@@ -165,17 +166,11 @@ Create variables to hold instances of our two new console types we created plus 
 public Console ViewConsole;
 public CharacterStatusPanel StatsConsole;
 public MessagesConsole MessageConsole;
+
+private Console messageHeaderConsole;
 ```
 
-Also, create a new variable of the `CellsRenderer` type. This is the base class of the `Console` type and handles all the drawing of the cell data to the screen. We're going to use this as the header to the messages console. Once we've printed to it, we'll never have to worry about reprinting. We would have to worry about this if we did the header directly on the messages console.
-
-```csharp
-private CellsRenderer messageHeaderConsole;
-```
-
-The reason why we created this as a `CellsRenderer` is because we'll never change anything about this console, we're not going to interact with it via input or the mouse, ever, no matter what. And, we don't need any `VirtualCursor` support. But, by using this type we must handle rendering the cells ourself. We'll do that later.
-
-Our class structure should look like this:
+Our class structure should look now like this:
 
 ```csharp
 namespace RoguelikeGame.Consoles
@@ -198,8 +193,8 @@ Now comes the fun part: creating and positioning all of the elements that make u
 ```csharp
 public DungeonScreen()
 {
-    StatsConsole = new CharacterStatusPanel(24, 18);
-    ViewConsole = new Console(56, 18);
+    StatsConsole = new CharacterStatusPanel(24, 17);
+    ViewConsole = new Console(56, 17);
     ViewConsole.FillWithRandomGarbage(); // Temporary so we can see where the console is on the screen
     MessageConsole = new MessagesConsole(80, 6);
 
@@ -208,13 +203,18 @@ public DungeonScreen()
                                 new SadConsole.CellSurface(80, 1), 
                                 new Microsoft.Xna.Framework.Graphics.SpriteBatch(SadConsole.Engine.Device));
             
+    // Setup the message header to be as wide as the screen but only 1 character high
+    messageHeaderConsole = new Console(80, 1);
+    messageHeaderConsole.DoUpdate = false;
+    messageHeaderConsole.CanUseKeyboard = false;
+    messageHeaderConsole.CanUseMouse = false;
+
     // Draw the line for the header
-    messageHeaderConsole.CellData.Fill(Color.White, Color.Black, 196, null);
-    messageHeaderConsole.CellData.SetCharacter(56, 0, 193); // This makes the border match the character console's left-edge border
+    messageHeaderConsole.Fill(Color.White, Color.Black, 196, null);
+    messageHeaderConsole.SetGlyph(56, 0, 193); // This makes the border match the character console's left-edge border
 
     // Print the header text
-    messageHeaderConsole.CellData.Print(2, 0, " Messages ");
-
+    messageHeaderConsole.Print(2, 0, " Messages ");
 
     // Move the rest of the consoles into position (ViewConsole is already in position at 0,0)
     StatsConsole.Position = new Point(56, 0);
@@ -222,6 +222,7 @@ public DungeonScreen()
     messageHeaderConsole.Position = new Point(0, 17);
 
     // Add all consoles to this console list.
+    Add(messageHeaderConsole);
     Add(StatsConsole);
     Add(ViewConsole);
     Add(MessageConsole);
@@ -233,23 +234,7 @@ public DungeonScreen()
 }
 ```
 
-Probably the only thing slightly new for you is the `Add(console)` calls. The `Add` method is part of a few management methods provided by the `ConsoleList`. You can add/remove
-
-The last step for this console list is to render the messages console header cells. Do this by overriding the `OnRender` method and:
-
-1. Render the existing consoles through the base class.
-2. Render our `CellsRenderer` directly.
-
-```csharp
-public override void Render()
-{
-    // Render all the consoles we added
-    base.Render();
-
-    // Render our special non-console to the screen
-    messageHeaderConsole.Render();
-}
-```
+Probably the only thing slightly new for you is the `Add(console)` calls. The `Add` method is part of a few management methods provided by the `ConsoleList`.
 
 ## The finishing touches
 
@@ -278,17 +263,17 @@ namespace RoguelikeGame
 }
 ```
 
-Back in *MyGame.cs* we already cleared out the init code that created consoles. But now, we need to call our `GameWorld.Start` method which sets everything up. Now the init code should do all the normal things (font loading, window sizing, etc) but now calls that start method.
+Back in *Program.cs* we already cleared out the init code that created a console from the previous tutorial, but now we will call our `GameWorld.Start` method which sets everything up. Update the `Engine_EngineStart` method:
 
 ```csharp
-// included for context...
-int width = 80;
-int height = 24;
+private static void Engine_EngineStart(object sender, EventArgs e)
+{
+    // Clear the default console
+    SadConsole.Engine.ConsoleRenderStack.Clear();
+    SadConsole.Engine.ActiveConsole = null;
 
-SadConsole.Engine.DefaultFont.ResizeGraphicsDeviceManager(graphics, width, height, 0, 0);
-
-// Our new init code is all in here for the game world
-GameWorld.Start();
+    GameWorld.Start();
+}
 ```
 
 ![nuget preview](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/part-3/finished-screen.png)
@@ -296,7 +281,7 @@ GameWorld.Start();
 
 ## Closing thoughts
 
-In this tutorial we grouped multiple consoles together with a `ConsoleList`. We also used the `CellRenderer` to just draw some characters on the screen without the extra overhead of the `Console` type. 
+In this tutorial we created our own console classes and grouped them together with a `ConsoleList`. 
 
 Another important thing we did was start the `GameWorld` class to hold all of the game state information. In the [next step](Roguelike Tutorial Part 4) of the tutorial we'll start building map data and rendering it to the screen.
 

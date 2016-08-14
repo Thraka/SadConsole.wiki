@@ -6,26 +6,25 @@ SadConsole provides 4 out of the box commands.
 
 | Command   | Format                                                     | Description                          |
 | --------- | ---------------------------------------------------------- | ------------------------------------ |
-| r,recolor | `[c:r f|b:rgb|rgba|named color|default[:count]]`           | Recolor the foreground or background |
-| m,mirror  | `[c:r 0|1|2|None|FlipHorizontally|FlipVertically[:count]]` | Set SpriteEffect (mirroring)         |
-| u,undo    | `[c:undo [count:f|b|g|e|m|a]]`                             | Remove the last command              |
-| b,blink   | `[c:b [count:speed]]`                                      | Blinks a set of characters           | 
+| [r,recolor][cr]  | `[c:r f|b:color[:count]]`           | Recolor the foreground or background |
+| [m,mirror][cm]   | `[c:r 0|1|2|None|FlipHorizontally|FlipVertically[:count]]` | Set SpriteEffect (mirroring)         |
+| [u,undo][cu]     | `[c:undo [count:f|b|g|e|m|a]]`                             | Remove the last command              |
+| [b,blink][cb]    | `[c:b [count:speed]]`                                      | Blinks a set of characters           |
+| [g,grad][cg]     | `[c:g f|b:color[:color]:count]`                            | Applies a gradient across a set of characters |
+| [sg,sglyph][csg] | `[c:sg glyph index[:count]]`                               | Sets the glyph for the `count` of characters  | 
 
 A command is built with this string format: `[c:{command} {parameters}]`
 
 `[c:` starts the command sequence. The sequence ends when `]` is encountered. If the command is invalid for some reason it will not be processed and will show up in the resulting string. Some commands have optional or mandatory parameters. There is a space character between the **command** and the **parameters**.
 
-
 #### Recolor
-Syntax: `[c:r|recolor f|b:rgb|rgba|named color|default[:count]]`
+Syntax: `[c:r|recolor f|b:color[:count]]`
 
 | Parameter Position | Optional | Description |
 | ------------------ | -------- | ----------- |
 | 1                  | False    | Picks color area.<br>f = foreground<br>b = background |
-| 2                  | False    | Chooses the color to use.<br>rgb = red,green,blue as a byte value.<br>rgba = red,green,blue,alpha as a byte value.<br>name = a named color from the MonoGame Color type.<br>default = use the default color of the surface.
+| 2                  | False    | Chooses the color to use. See [color selection](#color-selection) down below for more information. |
 | 3                  | True     | Amount of characters to affect. If omitted, goes on indefinitely. | 
-
-If you use the *rgb* or *rgba* color values, you can use `x` in place of any color channel to skip it and use the existing color channel on the surface.
 
 Examples
 
@@ -71,7 +70,7 @@ Examples
 | `[c:u 2:f]`  | Removes the last two foreground commands. |
 | `[c:u 99:a]` | Most likely will remove every command. |
 
-#### Undo
+#### Blink
 Syntax: `[c:b [count:speed]`
 
 | Parameter Position | Optional | Description |
@@ -87,6 +86,60 @@ Examples
 | -----------    | --------------------------- |
 | `[c:b]`        | Blinks the rest of the string.     |
 | `[c:b 2:0.35]` | Blinks the next two characters at the default speed. |
+
+
+#### Gradient
+Syntax: `[c:g f|b:color[:color]:count]`
+
+| Parameter Position | Optional | Description |
+| ------------------ | -------- | ----------- |
+| 1                  | False    | <br>f = apply gradient to the foreground<br>b = apply gradient to the background |
+| 2                  | False    | The color step to apply to the gradient. Repeat as many times as needed. See [color selection](#color-selection) down below for more information. |
+| Last               | False    | How many characters for the gradient to apply to |
+
+Examples
+
+| String         | Description                 |
+| -----------    | --------------------------- |
+| `[c:g f:LimeGreen:Orange:9]`            | Applies a Lime->Orange gradient to the forground of the next 9 characters. |
+| `[c:g b:0,0,0:Red:Yellow:Red:Black:15]` | Applies a Black->Red->Yellow->Red->Black gradient to the background of the next 15 characters. |
+
+
+#### Glyph
+Syntax: `[c:sg glyph index[:count]]`
+
+| Parameter Position | Optional | Description |
+| ------------------ | -------- | ----------- |
+| 1                  | False    | The glyph index to apply. |
+| 2                  | True     | The count of characters to apply the glyph to. If omitted, defaults to 1. Use * to indicate the rest of the string. |
+
+Examples
+
+| String          | Description                 |
+| -----------     | --------------------------- |
+| `[c:sg 67]`     | Sets the next 1 characters to the letter `C` |
+| `[c:sg 32:*]`   | Sets the rest of the string to the space character |
+| `[c:sg 120:5]`  | Sets the next 5 characters to `x` |
+
+
+### Color selection
+If a command uses a color parameter, it can be specified in the following ways.
+
+1. `rgb`  
+red,green,blue as a byte value.
+
+2. `rgba`  
+red,green,blue,alpha as a byte value.
+
+3. `name`  
+A named color from the MonoGame Color type (supported in SFML)
+
+4. `default`  
+use the default color of the surface.
+
+>**TIP**  
+>If you use the *rgb* or *rgba* color values, you can use `x` in place of any color channel to skip it and use the existing color channel on the surface.
+
 
 ## Create a command
 
@@ -214,3 +267,11 @@ Now we can trigger this with the print function: `console.Print(2, 2, "my text i
 `"Normal [c:r f:0,0,255][c:r b:255,255,0]and colored[c:undo][c:undo] more text"`
 - Set foreground and background to default colors for surface  
 `"Normal and colored[c:r f:default]background not set yet[c:r b:default] now it is"`
+
+
+[cr]: #recolor
+[cm]: #mirror
+[cu]: #undo
+[cb]: #blink
+[cg]: #gradient
+[csg]: #glyph
