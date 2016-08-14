@@ -239,7 +239,7 @@ Second, in the **GenerateMap** method change the following parts.
 
 RogueSharp provides a way to calculate the FOV given a location and radius. It takes into account what RogueSharp knows about the current map.
 
-We'll be working in the `MovePlayerBy` method and we'll add our FOV calcualtions. Inside the `if` statement of this method, after the `playerEntity.PositionOffset = this.Position - ViewArea.Location;` line, add the following code.
+We'll be working in the `MovePlayerBy` method and we'll add our FOV calcualtions. Inside the `if` statement of this method, after the `playerEntity.RenderOffset = this.Position - ViewArea.Location;` line, add the following code.
 
 ```csharp
 // Erase status on old FOV
