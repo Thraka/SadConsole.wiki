@@ -61,7 +61,7 @@ public override void Render()
 
 Now when we move and draw the console, it will look like this:
 
-![bordered console](https://github.com/Thraka/SadConsole/blob/gh-pages/images/text-wrap-border-problem.png)
+![bordered console](https://github.com/Thraka/SadConsole/blob/gh-pages/images/text-wrap-border-solution1.png)
 
 >**TIP**
 >Don't forget that to adjust your console size and position to account for the border. This means the width and height of your console should be **-2** and your position should be **+1** of whatever normal values you were using.  
