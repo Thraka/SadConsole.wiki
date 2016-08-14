@@ -8,16 +8,11 @@ This page links to all the tutorials provided by this wiki.
 
 ## Basics
 
->**NOTE**
->Sorry, some tutorials may be out of date. They are currently being updated for the latest release of SadConsole.
-
-[How to Create a Console](How to Create and Print on a Console)
-
-[How to Change the font size of a console](Basic font information#change-the-font-of-a-console)
-
-[How to Draw on a Console](How to Draw on a Console)
-
-[Introduction to game objects](How to create a gameobject).
+* [How to Create a Console](How to Create and Print on a Console)
+* [How to Change the font size of a console](Basic font information#change-the-font-of-a-console)
+* [How to Draw on a Console](How to Draw on a Console)
+* [Introduction to game objects](How to create a gameobject)
+* [Relative game object positioning](Displaying gameobjects on a console viewarea)
 
 ## Roguelike Tutorials
 
