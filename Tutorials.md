@@ -14,6 +14,10 @@ This page links to all the tutorials provided by this wiki.
 * [Introduction to game objects](How to create a gameobject)
 * [Relative game object positioning](Displaying gameobjects on a console viewarea)
 
+## Advanced
+
+* [Create a custom console to render a border](create a bordered console)
+
 ## Roguelike Tutorials
 
 * [Part 1 - Creating a new SadConsole project](Roguelike Tutorial Part 1)
