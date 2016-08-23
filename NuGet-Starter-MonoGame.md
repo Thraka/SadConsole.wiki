@@ -17,6 +17,10 @@ If you're creating a new project from scratch, the best way would be to:
 1. Create a new **Windows/Classic Desktop/Empty Project** project type.
 2. Right-click on the project and click Manage NuGet Packages.
 3. Search for [SadConsole.Core](https://www.nuget.org/packages/SadConsole.Core/) and add it.
+
+    >TIP:  
+    >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** to your project and set them to **Copy to output folder**.
+
 4. Add a new code file to your project named `Program.cs`. If it already exists, modify it.
 
     Paste in the following code. Remember your namespace and adjust the `MyNamespace` code below to match your default namespace.
