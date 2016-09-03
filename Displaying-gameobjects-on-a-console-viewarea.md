@@ -11,7 +11,7 @@ By default the view area is the same size of the backing text surface and no opt
 
 ```csharp
 var myConsole = new SadConsole.Consoles.Console(100,100);
-myConsole.TextSurface.ViewArea = new Microsoft.Xna.Framework.Rectangle(20, 25, 30, 30);
+myConsole.TextSurface.RenderArea = new Microsoft.Xna.Framework.Rectangle(20, 25, 30, 30);
 ```
 
 In the example above even though the console is created with a **100 x 100** text surface and will render all **100 x 100** cells. Once you change it to be **30 x 30** only that smaller area will actually render.
