@@ -17,7 +17,7 @@ When the `Engine.Update` method is called, the input system flows like this:
 
     \- otherwise -
 
-    Cycle through the `ConsoleRenderStack` and call `ProcessMouse` on each console.
+    Cycle through the `ConsoleRenderStack` and call `ProcessMouse` on each console. Once a cursor is found over a console, the processing will not continue with other consoles.
 
 4. If `Engine.UseKeyboard` is set and `ActiveConsole` is set, call `ActiveConsole.ProcessKeyboard`.
 5. Cycle through the `ConsoleRenderStack` and call `Update` on each console.
