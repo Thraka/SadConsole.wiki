@@ -17,6 +17,7 @@ This page links to all the tutorials provided by this wiki.
 ## Advanced
 
 * [Create a custom console to render a border](create a bordered console)
+* [Create a console to scroll with a scroll bar](Make-a-scrolling-console)
 
 ## Roguelike Tutorials
 
