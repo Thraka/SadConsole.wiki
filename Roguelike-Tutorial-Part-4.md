@@ -218,7 +218,7 @@ private void GenerateMap()
     for (int i = 0; i < mapWidth * mapHeight; i++)
     {
         if (random.NextDouble() < 0.1)
-            this[i].GlyphIndex = 22;
+            this[i].GlyphIndex = '.';
     }
 }
 ```
