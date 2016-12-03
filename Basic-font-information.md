@@ -2,7 +2,8 @@ Because of the way the system works, you use tilesets that map to character code
 
 ![font sample](https://github.com/Thraka/SadConsole/blob/gh-pages/images/font-sample.png)
 
->**NOTE** Normally the background of the font texture is transparent, not black. It is black just for the examples here.
+>**NOTE**  
+>Normally the background of the font texture is transparent, not black. It is black just for the examples here.
 
 Each graphical font has a special config file that tells SadConsole how to read it. Regardless of how the font is configured, it is always used in the same way. The font is broken down into cells which are referenced by index. This works by starting at index 0 for the top-left cell, and moving right, counting up from 0. Once the index reaches the end of the line, it moves to the next line continuing to count.
 
