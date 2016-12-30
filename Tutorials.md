@@ -19,6 +19,10 @@ This page links to all the tutorials provided by this wiki.
 * [Create a custom console to render a border](create a bordered console)
 * [Create a console to scroll with a scroll bar](Make-a-scrolling-console)
 
+## Controls
+
+* [Controls overview](Controls overview)
+
 ## Roguelike Tutorials
 
 * [Part 1 - Creating a new SadConsole project](Roguelike Tutorial Part 1)
