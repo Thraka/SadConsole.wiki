@@ -181,7 +181,7 @@ namespace RoguelikeGame.Consoles
         public CharacterStatusPanel StatsConsole;
         public MessagesConsole MessageConsole;
 
-        private CellsRenderer messageHeaderConsole;
+        private Console messageHeaderConsole;
 
         public DungeonScreen()
         {
@@ -197,11 +197,6 @@ public DungeonScreen()
     ViewConsole = new Console(56, 17);
     ViewConsole.FillWithRandomGarbage(); // Temporary so we can see where the console is on the screen
     MessageConsole = new MessagesConsole(80, 6);
-
-    // Setup the message header to be as wide as the screen but only 1 character high
-    messageHeaderConsole = new CellsRenderer(
-                                new SadConsole.CellSurface(80, 1), 
-                                new Microsoft.Xna.Framework.Graphics.SpriteBatch(SadConsole.Engine.Device));
             
     // Setup the message header to be as wide as the screen but only 1 character high
     messageHeaderConsole = new Console(80, 1);
