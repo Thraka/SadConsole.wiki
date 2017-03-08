@@ -80,7 +80,7 @@ Now that you have the project created and working, check out the [existing tutor
 
 ## Preview Version
 
-The [preview NuGet package](https://www.nuget.org/packages/sadconsole) of SadConsole requires slightly different startup.
+Follow the steps above to create a new project, but use the [preview NuGet package](https://www.nuget.org/packages/sadconsole) of SadConsole (simply named SadConsole in the NuGet search). The startup code is different in the above steps too.
 
 ### Startup code
 
@@ -98,7 +98,7 @@ namespace StarterProject
         static void Main(string[] args)
         {
             // Setup the engine and creat the main window.
-            SadConsole.Game.Create("Fonts/IBM.font", 80, 25);
+            SadConsole.Game.Create("IBM.font", 80, 25);
 
             // Hook the start event so we can add consoles to the system.
             SadConsole.Game.OnInitialize = Init;
