@@ -80,7 +80,7 @@ Now that you have the project created and working, check out the [existing tutor
 
 ## Preview Version
 
-The [preview NuGet package]() of SadConsole requires slightly different startup.
+The [preview NuGet package](https://www.nuget.org/packages/sadconsole) of SadConsole requires slightly different startup.
 
 ### Startup code
 
