@@ -9,4 +9,3 @@ Select the following game framework you want to use:
 
 * [MonoGame (from a MonoGame template)](MonoGame Template)
 * [MonoGame (from a blank-new project)](NuGet Starter MonoGame)
-* [SFML](NuGet Starter SFML)

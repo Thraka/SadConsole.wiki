@@ -6,13 +6,25 @@ If you're using a MonoGame template to create a new project, which auto-generate
 >**TIP**  
 Check out the [NuGet starter](NuGet Starter MonoGame) instructions if you don't have MonoGame installed. 
 
-1. After creating a new project, open the game1.cs or game1.vb source code file
-2. Build the project so the bin\debug or bin\release folders are created
-3. Copy the font definition file and the font graphics file to the build directory
-4. Right-click on the project and click Manage NuGet Packages.
-5. Search for [SadConsole.Core](https://www.nuget.org/packages/SadConsole.Core/) and add it.
+1. After creating a new project, open the *game1.cs* or *game1.vb* source code file
+2. Right-click on the project and click Manage NuGet Packages.
+5. Search for [SadConsole](https://www.nuget.org/packages/SadConsole/) and add it.
+
+    >**TIP:**  
+    >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.
+
 6. Open up your `game1.cs` file.
-6. Add the code below to the three overrides: Initialize, Draw, Update
+7. Change the base class from the MonoGame Game class to `SadConsole.Game`
+
+    ```csharp
+    public class Game1 : SadConsole.Game
+    ```
+
+8. Change the constructor to initialize SadConsole. Provide the font and width/height of the game window in cells.
+
+    ```csharp
+    public Game1() : base("IBM.font", 80, 25, null)
+    ```
 
 #### Initialize
 Before anything can be done with SadConsole, the main engine must be initialized. The initialization routine takes a GraphicsDevice reference object. 
@@ -22,39 +34,20 @@ At least one font file must be loaded into the engine as the default font. A fon
 ```csharp
 protected override void Initialize()
 {
-    var firstConsole = SadConsole.Engine.Initialize(_graphics, "IBM.font", 80, 60);
+    // Generally you don't want to hide the mouse from the user
+    IsMouseVisible = true;
 
-    // Initialization always creates a console ready and rendered.
-    firstConsole.FillWithRandomGarbage();
-
-    // Finish initialization.
+    // Finish the initialization of SadConsole
     base.Initialize();
-}
-```
 
-#### Update
-The Update method of the Game class allows SadConsole to read the mouse and keyboard input devices as well as update any logic behind the scenes of the consoles the engine knows about.
+    // Create your console
+    var firstConsole = new SadConsole.Console(60, 30);
 
-```chsarp
-protected override void Update(GameTime gameTime)
-{
-    SadConsole.Engine.Update(gameTime, this.IsActive);
+    firstConsole.FillWithRandomGarbage();
+    firstConsole.Fill(new Rectangle(2, 2, 20, 3), Color.Aqua, Color.Black, 0);
+    firstConsole.Print(3, 3, "Hello World!");
 
-    base.Update(gameTime);
-}
-```
-
-#### Draw
-The Draw method of the Game class allows SadConsole to render the SadConsole.Engine.ConsoleRenderStack consoles. When you create a console, you generally will be adding it to the ConsoleRenderStack.
-
-```csharp
-protected override void Draw(GameTime gameTime)
-{
-    GraphicsDevice.Clear(Color.Black);
-
-    SadConsole.Engine.Draw(gameTime);
-            
-    base.Draw(gameTime);
+    SadConsole.Global.CurrentScreen.Children.Add(firstConsole);
 }
 ```
 
@@ -72,67 +65,29 @@ using System.Threading.Tasks;
 
 namespace SadRogueSharp
 {
-    public class Game1 : Game
+    public class Game1 : SadConsole.Game
     {
-        GraphicsDeviceManager graphics;
-
-        public Game1()
-            : base()
+        public Game1() : base("IBM.font", 80, 25, null)
         {
-            graphics = new GraphicsDeviceManager(this);
-            Content.RootDirectory = "Content";
-            var sadConsoleComponent = new SadConsole.EngineGameComponent(this, graphics, "IBM.font", 80, 60, () =>
-            {
-                SadConsole.Engine.UseMouse = true;
-                SadConsole.Engine.UseKeyboard = true;
-
-                var sampleConsole = new SadConsole.Consoles.Console(width, height);
-
-                sampleConsole.FillWithRandomGarbage();
-
-                SadConsole.Engine.ConsoleRenderStack.Clear();
-                SadConsole.Engine.ConsoleRenderStack.Add(sampleConsole);
-                SadConsole.Engine.ActiveConsole = sampleConsole;
-            });
-
-            Components.Add(sadConsoleComponent);
+            
         }
 
         protected override void Initialize()
         {
-            // Makes the mouse visible on top of the game. Does not affect the SadConsole mouse behavior.
+            // Generally you don't want to hide the mouse from the user
             IsMouseVisible = true;
 
+            // Finish the initialization of SadConsole
             base.Initialize();
-        }
 
-        protected override void LoadContent()
-        {
-            // LoadContent will be called once per game and is the place to load all of your content.
-        }
+            // Create your console
+            var firstConsole = new SadConsole.Console(60, 30);
 
-        protected override void UnloadContent()
-        {
-            // UnloadContent will be called once per game and is the place to unload all content.
-        }
+            firstConsole.FillWithRandomGarbage();
+            firstConsole.Fill(new Rectangle(2, 2, 20, 3), Color.Aqua, Color.Black, 0);
+            firstConsole.Print(3, 3, "Hello World!");
 
-        protected override void Update(GameTime gameTime)
-        {
-            // Allows the game to run logic such as updating the world,
-            // checking for collisions, gathering input, and playing audio.
-            base.Update(gameTime);
-
-            // Do not need to tell SadConsole to update.
-        }
-
-        protected override void Draw(GameTime gameTime)
-        {
-            // This is called when the game should draw itself.
-            GraphicsDevice.Clear(Color.Black);
-
-            base.Draw(gameTime);
-
-            // Do not need to tell SadConsole to render.
+            SadConsole.Global.CurrentScreen.Children.Add(firstConsole);
         }
     }
 }

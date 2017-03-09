@@ -101,7 +101,7 @@ Examples
 
 | String         | Description                 |
 | -----------    | --------------------------- |
-| `[c:g f:LimeGreen:Orange:9]`            | Applies a Lime->Orange gradient to the forground of the next 9 characters. |
+| `[c:g f:LimeGreen:Orange:9]`            | Applies a Lime->Orange gradient to the foreground of the next 9 characters. |
 | `[c:g b:0,0,0:Red:Yellow:Red:Black:15]` | Applies a Black->Red->Yellow->Red->Black gradient to the background of the next 15 characters. |
 
 
@@ -210,7 +210,7 @@ We can trigger that command by sending a string through the print function: `con
 
 ### Command parameters
 
-It's easy to add parameters for the command. It all comes down to (sometimes painful) string manipulation. This code modifies the retext command to require a character parameter and optional count.
+It's easy to add parameters for the command. It all comes down to (sometimes painful) string manipulation. This code modifies the **retext** command to require a character parameter and optional count.
 
 ```csharp
 class ParseCommandRetext : ParseCommandBase
@@ -236,7 +236,7 @@ class ParseCommandRetext : ParseCommandBase
     }
 
     public override void Build(ref ColoredGlyph glyphState, ColoredGlyph[] glyphString, int surfaceIndex,
-                               ITextSurface surface, SurfaceEditor editor, ref int stringIndex, string processedString, ParseCommandStacks commandStack)
+                               ISurface surface, SurfaceEditor editor, ref int stringIndex, string processedString, ParseCommandStacks commandStack)
     {
         glyphState.Glyph = Glyph;
 

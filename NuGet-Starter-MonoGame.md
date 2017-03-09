@@ -7,23 +7,21 @@ If you're going to use SadConsole from an existing MonoGame project (possibly ge
 
 If you've already got an app loaded and just need the code for *program.cs* skip down to step 4.
 
->**PREVIEW BUILD**
->If you're using the engine rewrite preview nuget package, [jump down below](#preview-version) for the new startup instructions.
-
-### From a new .NET project
-
->**NOTE**
->SadConsole for SFML targets .NET 4.0. You may use a higher version if necessary.
+### From a new .NET project 
 
 If you're creating a new project from scratch, the best way would be to:
 
 1. Create a new **Windows/Classic Desktop/Empty Project** project type.
 2. Right-click on the project and click Manage NuGet Packages.
-3. Search for [SadConsole.Core](https://www.nuget.org/packages/SadConsole.Core/) and add it.
+3. Search for [SadConsole](https://www.nuget.org/packages/SadConsole/) and add it.
 
-    >TIP:  
-    >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** to your project and set them to **Copy to output folder**.
+    >**TIP:**  
+    >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.
 
+5. Add a MonoGame.Framework.* NuGet package. You can use the desired platform.
+    * If you're making a Windows app, choose either [WindowsDX](https://www.nuget.org/packages/MonoGame.Framework.WindowsDX/) or [DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
+    * If you're making a UWP app, choose [WindowsUniversal](https://www.nuget.org/packages/MonoGame.Framework.WindowsUniversal/)
+    * If you're making an Android app, choose [Android](https://www.nuget.org/packages/MonoGame.Framework.Android/)
 4. Add a new code file to your project named `Program.cs`. If it already exists, modify it.
 
     Paste in the following code. Remember your namespace and adjust the `MyNamespace` code below to match your default namespace.
@@ -40,29 +38,45 @@ If you're creating a new project from scratch, the best way would be to:
         {
             static void Main(string[] args)
             {
-                // Setup the engine and creat the main window.
-                SadConsole.Engine.Initialize("IBM.font", 80, 25);
+                // Setup the engine and create the main window.
+                SadConsole.Game.Create("IBM.font", 80, 25);
 
                 // Hook the start event so we can add consoles to the system.
-                SadConsole.Engine.EngineStart += Engine_EngineStart;
+                SadConsole.Game.OnInitialize = Init;
 
                 // Hook the update event that happens each frame so we can trap keys and respond.
-                SadConsole.Engine.EngineUpdated += Engine_EngineUpdated;
+                SadConsole.Game.OnUpdate = Update;
+
+                // Hook the "after render" even though we're not using it.
+                SadConsole.Game.OnDraw = DrawFrame;
 
                 // Start the game.
-                SadConsole.Engine.Run();
+                SadConsole.Game.Instance.Run();
+
+                //
+                // Code here will not run until the game has shut down.
+                //
             }
 
-            private static void Engine_EngineStart(object sender, EventArgs e)
+            private static void DrawFrame(GameTime time)
             {
-                var defaultConsole = (Console)SadConsole.Engine.ActiveConsole;
-
-                defaultConsole.Print(1, 1, "Welcome to SadConsole", Color.Aqua, Color.Black);
+                // Custom drawing. You don't usually have to do this.
             }
 
-            private static void Engine_EngineUpdated(object sender, EventArgs e)
+            private static void Update(GameTime time)
             {
+                // Called each logic update.
+            }
 
+            private static void Init()
+            {
+                // Create your main console here
+                SadConsole.Console console = new Console(80, 25);
+
+                console.Print(2, 1, "Hello World!");
+
+                // Set this console as the default screen
+                SadConsole.Global.CurrentScreen = console;
             }
         }
     }
@@ -76,109 +90,3 @@ If you're creating a new project from scratch, the best way would be to:
 ## Next steps
 
 Now that you have the project created and working, check out the [existing tutorials](Tutorials). These will walk you through the basics.
-
-
-## Preview Version
-
-Follow the steps above to create a new project, but use the [preview NuGet package](https://www.nuget.org/packages/sadconsole) of SadConsole (simply named SadConsole in the NuGet search). The startup code is different in the above steps too.
-
-### Startup code
-
-```csharp
-using System;
-using SadConsole;
-using Microsoft.Xna.Framework;
-using SadConsole.Input;
-using Console = SadConsole.Console;
-
-namespace StarterProject
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            // Setup the engine and creat the main window.
-            SadConsole.Game.Create("IBM.font", 80, 25);
-
-            // Hook the start event so we can add consoles to the system.
-            SadConsole.Game.OnInitialize = Init;
-
-            // Hook the update event that happens each frame so we can trap keys and respond.
-            SadConsole.Game.OnUpdate = Update;
-
-            // Hook the "after render" even though we're not using it.
-            SadConsole.Game.OnDraw = DrawFrame;
-
-            // Start the game.
-            SadConsole.Game.Instance.Run();
-
-            //
-            // Code here will not run until the game has shut down.
-            //
-        }
-
-        private static void DrawFrame(GameTime time)
-        {
-            // Custom drawing. You don't usually have to do this.
-        }
-
-        private static void Update(GameTime time)
-        {
-            // Called each logic update.
-        }
-
-        private static void Init()
-        {
-            // Create your main console here
-        }
-    }
-}
-```
-
-Here is an example of creating a basic console that you can type on.
-
-```csharp
-private static void Init()
-{
-    // Example console
-    SadConsole.Console console = new Console(80, 25);
-
-    console.Print(2, 1, "Text written with the default foreground and background");
-
-    // Prints a string using the ColoredString class.
-    console.Print(2, 2, new ColoredString("Text using a colored string", Color.LightBlue, Color.Transparent));
-
-    // Creates a new ColoredString from an existing string and applies a gradient color to each character.
-    ColoredString colorString = "Text using a colored string gradient".CreateGradient(Color.DarkGreen, Color.LightGreen);
-    console.Print(2, 3, colorString);
-
-    // Appends a new ColoredString to the existing ColoredString with a new color gradient.
-    colorString += " with another gradient applied".CreateGradient(Color.DarkBlue, Color.LightBlue);
-    console.Print(2, 4, colorString);
-
-    // Prints a string, then changes the foreground of a single cell.
-    console.Print(2, 5, "Text written with defaults, then the foreground changed");
-    console.SetForeground(17, 5, Color.Yellow);
-
-    // Prints a string, then changes the background of a single cell.
-    console.Print(2, 6, "Text written with defaults, then the background changed");
-    console.SetBackground(17, 6, Color.DarkGray);
-
-    // Prints a string, then changes the foreground and background of a single cell.
-    console.Print(2, 7, "Text written with defaults, then the foreground and background changed");
-    console.SetBackground(17, 7, Color.White);
-    console.SetForeground(17, 7, Color.Black);
-
-    // Setup the virtual cursor
-    console.VirtualCursor.IsVisible = true;
-    console.VirtualCursor.Position = new Point(2, 10);
-
-    // Set this console as the default screen
-    SadConsole.Global.CurrentScreen = console;
-
-    // Set this console as the thing that gets keyboard input
-    SadConsole.Global.FocusedConsoles.Set(console);
-}
-```
-
-There are a lot more examples in the repository. Check out the demo project [here](https://github.com/Thraka/SadConsole/tree/engine-rewrite/src/DemoProject/SharedCode/CustomConsoles).

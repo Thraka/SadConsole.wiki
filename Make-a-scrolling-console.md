@@ -1,4 +1,4 @@
-Because a console already supports the idea of a [render area](Displaying-gameobjects-on-a-console-viewarea#use-a-view-area), you can combine it with a scroll bar to control what is shown on the render area. These two items would effectively create a user controlled scrolling console. You could have this be a map that the user scrolls, or you can use this in a more "console" traditional sense where the user scrolls up/down to see the history of the console.
+Because a console already supports the idea of a [render area](Displaying-gameobjects-on-a-console-viewarea.md#use-a-render-area), you can combine it with a scroll bar to control what is shown on the render area. These two items would effectively create a user controlled scrolling console. You could have this be a map that the user scrolls, or you can use this in a more "console" traditional sense where the user scrolls up/down to see the history of the console.
 
 This article will show how to create a scrollable-history console.
 
@@ -6,37 +6,42 @@ This article will show how to create a scrollable-history console.
 
 We're using two parts to make this happen, a normal console, and a controls console. The controls console provides us a container for our scroll bar, which `SadConsole.Controls` types must be hosted in. The controls console handles mouse input and rendering for controls.
 
-The second part is the normal console that you want to scroll. The easiest way to do this is to create our own console type that inherits from **SadConsole.Consoles.Console**. Here are a few things this console will define:
+The second part is the normal console that you want to scroll. The easiest way to do this is to use a **SadConsole.ConsoleContainer**. A console container is a shell that behaves like a console but doesn't have any real console features behind it. You're supposed to forward those things to a child console. 
+
+Here are a few things this console will define:
 
 1. The width/height of the console.
-2. The buffer height of the console (the scrollable area).
+2. The buffer height of the console (the scrolling area).
 3. The controls console.
 4. The scroll bar control.
 5. Tracks how much of the back buffer we've used.
 
 ```csharp
-class ScrollingConsole: SadConsole.Consoles.Console
+class ScrollingConsole: SadConsole.ConsoleContainer
 {
-    SadConsole.Consoles.ControlsConsole controlsContainer;
+    SadConsole.Console mainConsole;
+    SadConsole.ControlsConsole controlsContainer;
     SadConsole.Controls.ScrollBar scrollBar;
 
     int scrollingCounter;
 
-    public ScrollingConsole(int width, int height, int bufferHeight): base(width - 1, bufferHeight)
+    public ScrollingConsole(int width, int height, int bufferHeight)
     {
         controlsContainer = new ControlsConsole(1, height);
 
-        textSurface.RenderArea = new Rectangle(0, 0, width, height);
+        mainConsole = new Console(width - 1, bufferHeight);
+        mainConsole.TextSurface.RenderArea = new Rectangle(0, 0, width - 1, height);
+        mainConsole.VirtualCursor.IsVisible = true;
 
         scrollBar = SadConsole.Controls.ScrollBar.Create(System.Windows.Controls.Orientation.Vertical, height);
         scrollBar.IsEnabled = false;
         scrollBar.ValueChanged += ScrollBar_ValueChanged;
 
         controlsContainer.Add(scrollBar);
-        controlsContainer.Position = new Point(Position.X + width - 1, Position.Y);
-        controlsContainer.IsVisible = true;
-        controlsContainer.MouseCanFocus = false;
-        controlsContainer.ProcessMouseWithoutFocus = true;
+        controlsContainer.Position = new Point(1 + mainConsole.TextSurface.Width, Position.Y);
+
+        Children.Add(mainConsole);
+        Children.Add(controlsContainer);
 
         scrollingCounter = 0;
     }
@@ -44,53 +49,41 @@ class ScrollingConsole: SadConsole.Consoles.Console
     private void ScrollBar_ValueChanged(object sender, EventArgs e)
     {
         // Do our scroll according to where the scroll bar value is
-        textSurface.RenderArea = new Rectangle(0, scrollBar.Value, textSurface.Width, textSurface.RenderArea.Height);
+        mainConsole.TextSurface.RenderArea = new Rectangle(0, scrollBar.Value, mainConsole.TextSurface.Width, mainConsole.TextSurface.RenderArea.Height);
     }
 
 }
 ```
 
-The code above does a few things. It creates the scroll bar and container, it sets up the view area of the height buffer, and resets our scrolling counter to zero.
+The code above does a few things. First it creates the main console that will be scrolled, setting the view area and height buffer. Then it creates the scroll bar and a controls console to hold it. 
 
 ## Advanced console handling
-Next, we need to wrap the rendering and mouse handling of the scroll bar in with our current console. 
+Next, we need to wrap input handling. The keyboard is passed on the main console, while the mouse is passed on to the scroll bar.
 
 ```csharp
 class ScrollingConsole: SadConsole.Consoles.Console
 {
     ...
 
-    protected override void OnPositionChanged(Point oldLocation)
+    public override bool ProcessKeyboard(Keyboard state)
     {
-        // Keep the controls console (which is our scroll bar) in sync with where this console is.
-        controlsContainer.Position = new Point(Position.X + Width, Position.Y);
+        // Send keyboard inptut to the main console
+        return mainConsole.ProcessKeyboard(state);
     }
 
-    protected override void OnVisibleChanged()
-    {
-        // Show and hide the scroll bar.
-        controlsContainer.IsVisible = this.IsVisible;
-    }
-
-    public override void Render()
-    {
-        // Draw our console and then draw the scroll bar.
-        base.Render();
-        controlsContainer.Render();
-    }
-
-    public override bool ProcessMouse(MouseInfo info)
+    public override bool ProcessMouse(MouseConsoleState state)
     {
         // Check the scroll bar for mouse info first. If mouse not handled by scroll bar, then..
-        if (!controlsContainer.ProcessMouse(info))
+
+        // Create a mouse state based on the controlsContainer
+        if (!controlsContainer.ProcessMouse(new MouseConsoleState(controlsContainer, state.Mouse)))
         {
             // Process this console normally.
-            return base.ProcessMouse(info);
+            return mainConsole.ProcessMouse(state);
         }
 
         // If we get here, then the mouse was over the scroll bar.
-        return true;
-    }
+        re
 }
 ```
 
@@ -101,32 +94,30 @@ class ScrollingConsole: SadConsole.Consoles.Console
 {
     ...
 
-    public override void Update()
+    public override void Update(TimeSpan delta)
     {
-        // Update our console and then update the scroll bar
-        base.Update();
-        controlsContainer.Update();
+        base.Update(delta);
 
         // If we detect that this console has shifted the data up for any reason (like the virtual cursor reached the
         // bottom of the entire text surface, OR we reached the bottom of the render area, we need to adjust the 
         // scroll bar and follow the cursor
-        if (TimesShiftedUp != 0 | _virtualCursor.Position.Y >= textSurface.RenderArea.Height + scrollingCounter)
+        if (mainConsole.TimesShiftedUp != 0 | mainConsole.VirtualCursor.Position.Y >= mainConsole.TextSurface.RenderArea.Height + scrollingCounter)
         {
             // Once the buffer has finally been filled enough to need scrolling, turn on the scroll bar
             scrollBar.IsEnabled = true;
 
             // Make sure we've never scrolled the entire size of the buffer
-            if (scrollingCounter < textSurface.Height - textSurface.RenderArea.Height)
+            if (scrollingCounter < mainConsole.TextSurface.Height - mainConsole.TextSurface.RenderArea.Height)
                 // Record how much we've scrolled to enable how far back the bar can see
-                scrollingCounter += TimesShiftedUp != 0 ? TimesShiftedUp : 1;
+                scrollingCounter += mainConsole.TimesShiftedUp != 0 ? mainConsole.TimesShiftedUp : 1;
 
-            scrollBar.Maximum = (textSurface.Height + scrollingCounter) - textSurface.Height;
+            scrollBar.Maximum = (mainConsole.TextSurface.Height + scrollingCounter) - mainConsole.TextSurface.Height;
 
             // This will follow the cursor since we move the render area in the event.
             scrollBar.Value = scrollingCounter;
 
             // Reset the shift amount.
-            TimesShiftedUp = 0;
+            mainConsole.TimesShiftedUp = 0;
         }
     }
 
@@ -136,28 +127,31 @@ class ScrollingConsole: SadConsole.Consoles.Console
 And that's it. The console now has the ability to scroll the designated height buffer. Here is the code to the entire class.
 
 ```csharp
-class ScrollingConsole: SadConsole.Consoles.Console
+class ScrollingConsole : SadConsole.ConsoleContainer
 {
-    SadConsole.Consoles.ControlsConsole controlsContainer;
+    SadConsole.Console mainConsole;
+    SadConsole.ControlsConsole controlsContainer;
     SadConsole.Controls.ScrollBar scrollBar;
 
     int scrollingCounter;
 
-    public ScrollingConsole(int width, int height, int bufferHeight): base(width - 1, bufferHeight)
+    public ScrollingConsole(int width, int height, int bufferHeight)
     {
         controlsContainer = new ControlsConsole(1, height);
 
-        textSurface.RenderArea = new Rectangle(0, 0, width, height);
+        mainConsole = new Console(width - 1, bufferHeight);
+        mainConsole.TextSurface.RenderArea = new Rectangle(0, 0, width - 1, height);
+        mainConsole.VirtualCursor.IsVisible = true;
 
         scrollBar = SadConsole.Controls.ScrollBar.Create(System.Windows.Controls.Orientation.Vertical, height);
         scrollBar.IsEnabled = false;
         scrollBar.ValueChanged += ScrollBar_ValueChanged;
 
         controlsContainer.Add(scrollBar);
-        controlsContainer.Position = new Point(Position.X + width - 1, Position.Y);
-        controlsContainer.IsVisible = true;
-        controlsContainer.MouseCanFocus = false;
-        controlsContainer.ProcessMouseWithoutFocus = true;
+        controlsContainer.Position = new Point(1 + mainConsole.TextSurface.Width, Position.Y);
+
+        Children.Add(mainConsole);
+        Children.Add(controlsContainer);
 
         scrollingCounter = 0;
     }
@@ -165,64 +159,51 @@ class ScrollingConsole: SadConsole.Consoles.Console
     private void ScrollBar_ValueChanged(object sender, EventArgs e)
     {
         // Do our scroll according to where the scroll bar value is
-        textSurface.RenderArea = new Rectangle(0, scrollBar.Value, textSurface.Width, textSurface.RenderArea.Height);
+        mainConsole.TextSurface.RenderArea = new Rectangle(0, scrollBar.Value, mainConsole.TextSurface.Width, mainConsole.TextSurface.RenderArea.Height);
     }
 
-    protected override void OnPositionChanged(Point oldLocation)
+    public override void Update(TimeSpan delta)
     {
-        // Keep the controls console (which is our scroll bar) in sync with where this console is.
-        controlsContainer.Position = new Point(Position.X + Width, Position.Y);
-    }
-
-    protected override void OnVisibleChanged()
-    {
-        // Show and hide the scroll bar.
-        controlsContainer.IsVisible = this.IsVisible;
-    }
-
-    public override void Render()
-    {
-        // Draw our console and then draw the scroll bar.
-        base.Render();
-        controlsContainer.Render();
-    }
-
-    public override void Update()
-    {
-        // Update our console and then update the scroll bar
-        base.Update();
-        controlsContainer.Update();
+        base.Update(delta);
 
         // If we detect that this console has shifted the data up for any reason (like the virtual cursor reached the
         // bottom of the entire text surface, OR we reached the bottom of the render area, we need to adjust the 
         // scroll bar and follow the cursor
-        if (TimesShiftedUp != 0 | _virtualCursor.Position.Y == textSurface.RenderArea.Height + scrollingCounter)
+        if (mainConsole.TimesShiftedUp != 0 | mainConsole.VirtualCursor.Position.Y >= mainConsole.TextSurface.RenderArea.Height + scrollingCounter)
         {
             // Once the buffer has finally been filled enough to need scrolling, turn on the scroll bar
             scrollBar.IsEnabled = true;
 
             // Make sure we've never scrolled the entire size of the buffer
-            if (scrollingCounter < textSurface.Height - textSurface.RenderArea.Height)
+            if (scrollingCounter < mainConsole.TextSurface.Height - mainConsole.TextSurface.RenderArea.Height)
                 // Record how much we've scrolled to enable how far back the bar can see
-                scrollingCounter += TimesShiftedUp != 0 ? TimesShiftedUp : 1;
+                scrollingCounter += mainConsole.TimesShiftedUp != 0 ? mainConsole.TimesShiftedUp : 1;
 
-            scrollBar.Maximum = (textSurface.Height + scrollingCounter) - textSurface.Height;
+            scrollBar.Maximum = (mainConsole.TextSurface.Height + scrollingCounter) - mainConsole.TextSurface.Height;
 
             // This will follow the cursor since we move the render area in the event.
             scrollBar.Value = scrollingCounter;
 
             // Reset the shift amount.
-            TimesShiftedUp = 0;
+            mainConsole.TimesShiftedUp = 0;
         }
     }
 
-    public override bool ProcessMouse(MouseInfo info)
+    public override bool ProcessKeyboard(Keyboard state)
+    {
+        // Send keyboard inptut to the main console
+        return mainConsole.ProcessKeyboard(state);
+    }
+
+    public override bool ProcessMouse(MouseConsoleState state)
     {
         // Check the scroll bar for mouse info first. If mouse not handled by scroll bar, then..
-        if (!controlsContainer.ProcessMouse(info))
+
+        // Create a mouse state based on the controlsContainer
+        if (!controlsContainer.ProcessMouse(new MouseConsoleState(controlsContainer, state.Mouse)))
         {
             // Process this console normally.
-            return base.ProcessMouse(info);
+            return mainConsole.ProcessMouse(state);
         }
 
         // If we get here, then the mouse was over the scroll bar.

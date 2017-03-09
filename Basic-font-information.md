@@ -1,4 +1,4 @@
-Because of the way the system works, you use tilesets that map to character codes. Therefore, the tileset you use is a set of indexed graphics or, as is the default with SadConsole, a tileset of font characters.
+Because of the way the system works, you use tile sets that map to character codes. Therefore, the tile set you use is a set of indexed graphics or, as is the default with SadConsole, a tile set of font characters.
 
 ![font sample](https://github.com/Thraka/SadConsole/blob/gh-pages/images/font-sample.png)
 
@@ -28,16 +28,16 @@ For example, if you have a font is made up of *4x8* characters and you generate 
 
 Each `Console` actually uses the `TextSurface` property as it's source of character, color, and font information. The `TextSurface.Font` property determines how each character is supposed to look. After you've loaded a font, you can easily use that font with any console.
 
-Create a new console (10x10) which automatically uses the font assigned to the `SadConsole.Engine.DefaultFont` property. 
+Create a new console (10x10) which automatically uses the font assigned to the `SadConsole.Global.FontDefault` property. 
 
 ```csharp
 var myConsole = new SadConsole.Consoles.Console(10, 10);
 ```
 
-Load a new font with `SadConsole.Engine.LoadFont`. This adds the font into the system so that any console or text surface that is loaded can find the font.
+Load a new font with `SadConsole.Global.LoadFont`. This adds the font into the system so that any console or text surface that is loaded can find the font.
 
 ```csharp
-SadConsole.FontMaster fontMaster = SadConsole.Engine.LoadFont("filename.font");
+SadConsole.FontMaster fontMaster = SadConsole.Global.LoadFont("filename.font");
 ```
 
 Set the font on the text surface that the console is using to the new font.

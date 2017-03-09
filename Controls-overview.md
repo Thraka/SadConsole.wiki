@@ -1,21 +1,21 @@
-SadConsole provides a GUI system in the [SadConsole.Controls][controls-nuget] library. With the controls library you can display control surfaces, use popup windows and dialogs, even create new controls. This basic functionality is demonstrated in the [StarterProject/CustomConsoles/ControlsTest][controls-test] code file.
+SadConsole provides a GUI system with the `SadConsole.Controls` namespace. You can display control surfaces, use popup windows and dialogs, even create new controls. This basic functionality is demonstrated in the [DemoProject/CustomConsoles/ControlsTest][controls-test] code file.
 
 ## ControlConsole
-A special console is provided by the library that manages rendering and managing controls. Each control must used with this [SadConsole.Consoles.ControlsConsole][controlsconsole] type.
+A special console is provided that manages rendering and managing controls. Each control must used with the [SadConsole.ControlsConsole][controlsconsole] type.
 
-The ControlsConsole not only hosts the controls, but it also manages input, focus, and state of the controls. Additionally it makes sure that the renderer of the console knows about the controls. This however requires that a special renderer be used, [SadConsole.Consoles.ControlsConsoleRenderer][controls-renderer]. The reason we do not use the normal [ConsoleRenderer][console-renderer] is that each control is its own [TextSurfaces][textsurface]. The controls are not rendered to the backing TextSurface but instead are rendered after that TextSurface has already been drawn.
+The ControlsConsole not only hosts the controls, but it also manages input, focus, and state of the controls. Additionally it makes sure that the renderer of the console knows about the controls. This however requires that a special renderer be used, [SadConsole.Renderers.ControlsConsoleRenderer][controls-renderer]. The reason we do not use the normal [ConsoleRenderer][console-renderer] is that each control is its own [Surface][textsurface]. The controls are not rendered to the backing Surface but instead are rendered after that Surface has already been drawn.
 
 >**WARNING**  
->If you do not use a renderer that is or derives from ControlsConsoleRenderer, an exception will be thrown.
+>If you do not use a renderer that is or derives from `ControlsConsoleRenderer`, an exception will be thrown.
 
 ## Create and draw a control
 
 The first thing to do to get controls drawn on the screen is to create the console. And like all consoles, you can do this by creating your own custom console that encapsulates all the controls and logic, or use the basic provided console. The code here will get you started using the built in ControlsConsole type.
 
 ```csharp
-var console = new SadConsole.Consoles.ControlsConsole(80, 25);
+var console = new SadConsole.ControlsConsole(80, 25);
 
-SadConsole.Engine.ConsoleRenderStack.Add(console);
+SadConsole.Global.CurrentScreen.Children.Add(console);
 ```
 
 Now the console has been created and added to the engine. Of course, you can't see it because the background is black. Let's add a simple [button][button] control that you can click on.
@@ -28,18 +28,10 @@ button1.Text = "Click me";
 console.Add(button1);
 ```
 
-The `Add` method adds a control to the `Controls` collection of a ControlsConsole. Likewise you can remove a control with the `Remove` method, or use `RemoveAll` to clear all controls from the console.
+The `Add` method adds a control to the `Controls` collection of a ControlsConsole. You can remove a control with the `Remove` method, or use `RemoveAll` to clear all controls from the console.
 
 >**NOTE**  
 >A control can only be associated with one parent ControlsConsole. If you add the control to another ControlsConsole, it will be removed from the previous console.
-
-If you run the project you can see the button rendered on the screen. If you try and move your mouse and click on it, nothing happens. Why? By default a ControlsConsole only processes the mouse when it is the **active** console. Let's set this console to active.
-
-```csharp
-SadConsole.Engine.ActiveConsole = console;
-```
-
-Now when you run the program you can see that the state of the button changes as you move the mouse on top of it or even click it. If you wanted to have a ControlsConsole process the mouse without it being the active console, set the `ProcessMouseWithoutFocus` property of the console to **true**. 
 
 ## Working with events
 
@@ -52,7 +44,7 @@ var colors = new Color[] { ColorAnsi.Black, ColorAnsi.Red, ColorAnsi.Green, Colo
             
 button1.Click += (btn, args) => 
 {
-    console.TextSurface.DefaultBackground = colors[SadConsole.Engine.Random.Next(0, colors.Length)];
+    console.TextSurface.DefaultBackground = colors[SadConsole.Global.Random.Next(0, colors.Length)];
     console.Clear();
 };
 ```
@@ -85,17 +77,21 @@ button1.Click += (btn, args) =>
 {
     console.Print(1, 1, $"Hello {input.Text}, how are you today?");
 };
+
+SadConsole.Global.FocusedConsoles.Set(console);
 ```
+
+The InputBox will not process our keyboard if the console is not focused. The code `SadConsole.Global.FocusedConsoles.Set(console);` sets the console as focused. Keyboard input is only ever processed on the focused console.
 
 
 ## Dialogs
 
-The controls library provides a *windowing* system through the [SadConsole.Consoles.Window][window] type. This class is a [ControlsConsole][controls-console] with a bunch of helper code to manage the window, like Show and Hide. It still functions the same as the ControlsConsole. You do not need to add a window to the `SadConsole.Engine.ConsoleRenderStack` like you do any other console. When you call the `window.Show` method, the window is automatically added to the `ConsoleRenderStack` in a position that makes it render on top of everything else.
+The controls library provides a *windowing* system through the [SadConsole.Window][window] type. This class is a [ControlsConsole][controls-console] with a bunch of helper code to manage the window, like `Show` and `Hide`. It still functions the same as the ControlsConsole. You do not need to add a window to the `SadConsole.Global.CurrentScreen.Children` like you do any other console. When you call the `window.Show` method, the window is automatically added to the `CurrentScreen.Children` collection in a position that makes it render on top of everything else.
 
-Convert the previous example to use a window instead of a console and add the controls to the window.
+Replace the previous code with this new code that will use a window instead of a console.
 
 ```csharp
-var window = new SadConsole.Consoles.Window(30, 7);
+var window = new SadConsole.Window(30, 7);
 
 var label1 = new SadConsole.Controls.DrawingSurface(20, 1);
 label1.Position = new Point(2, 2);

@@ -4,14 +4,14 @@ A console that you use in your program can be created in three ways:
 2. Loading a previously saved console.
 3. Create a new derived console class.
 
-Before a console can be displayed, it must be added to the **SadConsole.Engine.ConsoleRenderStack** console list.
+Before a console can be displayed, it must be as the **SadConsole.Global.CurrentScreen** or added as a child of the current screen.
 
 ## Using the default console class
-When you create a **SadConsole.Consoles.Console** class instance, you are getting all of the basic functionality by default. However, the console will be blank, and you will need to configure it piece-by-piece. This means that you will have to print all of the things you want on the console every time you create it. This may work well for prototyping a design of some sort, but it doesn't really give you anything reusable.
+When you create a **SadConsole.Console** class instance, you are getting all of the basic functionality by default. However, the console will be blank, and you will need to configure it piece-by-piece. This means that you will have to print all of the things you want on the console every time you create it. This may work well for prototyping a design of some sort, but it doesn't really give you anything reusable.
 
 The following example shows the basic steps to create a console that has some text on it.
 
-```C#
+```csharp
 Console defaultConsole = new Console(80, 25);
 defaultConsole.VirtualCursor.IsVisible = true;
 defaultConsole.Print(0, 0, "WELCOME TO THE CONSOLE - PLEASE BEGIN TYPING");
@@ -23,8 +23,8 @@ Saving and loading a console on the Windows platform is pretty simple. With only
 
 The following code demonstrates how to load an entire console from a file.
 
-```C#
-Console defaultConsole = SadConsole.Consoles.Console.Load("mysavedconsole.console");
+```csharp
+Console defaultConsole = SadConsole.Console.Load("mysavedconsole.console");
 ```
 
 ## Creating a new console type
@@ -33,15 +33,14 @@ If you want to create a console that is consistently created the same every time
 This example creates a console that has a border applied to it.
 
 #### Derived Class
-```C#
+```csharp
+using Microsoft.Xna.Framework;
+
+using SadConsole;
+using Console = SadConsole.Console;
+
 namespace StarterProject.CustomConsoles
 {
-    using System;
-    using SadConsole;
-    using SadConsole.Consoles;
-    using Console = SadConsole.Consoles.Console;
-    using Microsoft.Xna.Framework;
-
     class BorderedConsole: Console
     {
         public BorderedConsole()
@@ -67,7 +66,7 @@ namespace StarterProject.CustomConsoles
 
             // Get a circle
             SadConsole.Shapes.Circle circle = new SadConsole.Shapes.Circle();
-            circle.BorderAppearance = new CellAppearance(Color.YellowGreen, Color.White, 57);
+            circle.BorderAppearance = new Cell(Color.YellowGreen, Color.White, 57);
             circle.Center = new Point(60, 13);
             circle.Radius = 10;
 
@@ -79,7 +78,7 @@ namespace StarterProject.CustomConsoles
             line.EndingLocation = new Point(45, 18);
             line.UseEndingCell = false;
             line.UseStartingCell = false;
-            line.CellAppearance = new Cell { Foreground = Color.Purple, Background = Color.White, GlyphIndex = 88 };
+            line.Cell = new Cell { Foreground = Color.Purple, Background = Color.White, Glyph = 88 };
 
             line.Draw(this);
 
@@ -90,7 +89,7 @@ namespace StarterProject.CustomConsoles
 ```
 
 #### Class Usage
-```C#
+```csharp
 BorderedConsole console = new BorderedConsole(80, 25);
-SadConsole.Engine.ConsoleRenderStack.Add(console);
+SadConsole.Global.CurrentScreen.Children.Add(console);
 ```
