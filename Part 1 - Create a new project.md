@@ -5,7 +5,7 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 ##### Tutorial index
 
 - **Part 1 - Create the project**
-- [Part 2 - Character and map]
+- [Part-2---Character-and-map]
 - More coming soon...
 
 [Download the source code for this tutorial series](.\SadConsole-RoguelikeTutorial.zip).

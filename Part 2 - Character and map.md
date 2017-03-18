@@ -4,7 +4,7 @@ In this article we'll create objects that represent the player, monsters, and wa
 
 ##### Tutorial index
 
-- [Part 1 - Create the project]
+- [Part-1---Create-a-new-project]
 - **Part 2 - Character and map**
 - More coming soon...
 
