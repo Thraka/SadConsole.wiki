@@ -8,7 +8,7 @@ In this article we'll create objects that represent the player, monsters, and wa
 - **Part 2 - Character and map**
 - More coming soon...
 
-[Download the source code for this tutorial series](.\SadConsole-RoguelikeTutorial.zip).
+[Download the source code for this tutorial series](SadConsole-RoguelikeTutorial.zip).
 
 ## Create an entity
 
