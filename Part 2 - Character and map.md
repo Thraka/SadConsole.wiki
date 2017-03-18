@@ -248,7 +248,7 @@ private static void Init()
 
 Run the project and you should see something similar to this.
 
-![@ character in a roguelike map](images\part2-basicmap.png)
+![@ character in a roguelike map](images/part2-basicmap.png)
 
 ## Input handling
 
