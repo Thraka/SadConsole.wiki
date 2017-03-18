@@ -4,7 +4,6 @@ This page links to all the tutorials provided by this wiki.
 
 * [New project for MonoGame (from a MonoGame template)](MonoGame Template)
 * [New project for MonoGame (from a blank-new project)](NuGet Starter MonoGame)
-* [New project for SFML](NuGet Starter SFML)
 
 ## Basics
 
@@ -25,8 +24,5 @@ This page links to all the tutorials provided by this wiki.
 
 ## Roguelike Tutorials
 
-* [Part 1 - Creating a new SadConsole project](Roguelike Tutorial Part 1)
-* [Part 2 - Doing more with our console](Roguelike Tutorial Part 2)
-* [Part 3 - Building the dungeon screen](Roguelike Tutorial Part 3)
-* [Part 4 - Dungeon control](Roguelike Tutorial Part 4)
-* [Part 5 - Sight and Field of View](Roguelike Tutorial Part 5)
+* [Part 1 - Create a new SadConsole project](Part 1 - Create a new project)
+* [Part 2 - Character and map](Part 2 - Character and map)
