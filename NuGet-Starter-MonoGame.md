@@ -19,72 +19,35 @@ If you're creating a new project from scratch, the best way would be to:
     >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.
 
 5. Add a MonoGame.Framework.* NuGet package. You can use the desired platform.
-    * If you're making a Windows app, choose either [WindowsDX](https://www.nuget.org/packages/MonoGame.Framework.WindowsDX/) or [DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
-    * If you're making a UWP app, choose [WindowsUniversal](https://www.nuget.org/packages/MonoGame.Framework.WindowsUniversal/)
-    * If you're making an Android app, choose [Android](https://www.nuget.org/packages/MonoGame.Framework.Android/)
-4. Add a new code file to your project named `Program.cs`. If it already exists, modify it.
+    * If you're making a Windows app, choose either [MonoGame.Framework.WindowsDX](https://www.nuget.org/packages/MonoGame.Framework.WindowsDX/) or [MonoGame.Framework.DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
+    * If you're making a Windows & Linux app, choose [MonoGame.Framework.DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
+    * If you're making a UWP app, choose [MonoGame.Framework.WindowsUniversal](https://www.nuget.org/packages/MonoGame.Framework.WindowsUniversal/)
+    * If you're making an Android app, choose [MonoGame.Framework.Android](https://www.nuget.org/packages/MonoGame.Framework.Android/)
+
+    >**IMPORTANT**  
+    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Right now the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
+    >
+    >1. Download this file and copy it to the root of your project.
+    >2. Right-click the **Project** > **Add** > **Reference...**.
+    >3. Click **Browse**
+    >4. Navigate to the dll file and select it.
+
+4. The **SadConsole** NuGet package should have added a `program-example.cs` to your project.
+
+    If you have an existing `program.cs` file, delete it.
+
+    Rename `program-example.cs` to `program.cs`.
 
     Paste in the following code. Remember your namespace and adjust the `MyNamespace` code below to match your default namespace.
 
-    ```csharp
-    using System;
-    using Console = SadConsole.Consoles.Console;
-    using SadConsole.Consoles;
-    using Microsoft.Xna.Framework;
+5. Right-click on the **Project File** > **Properties** to open up the properties tab.
 
-    namespace MyNamespace
-    {
-        class Program
-        {
-            static void Main(string[] args)
-            {
-                // Setup the engine and create the main window.
-                SadConsole.Game.Create("IBM.font", 80, 25);
+    1. There is a **Default namespace** text box in the **Application** tab. Copy that value and back in the `program.cs` file, change `namespace MyProject` to `namespace YOUR-COPIED-VALUE`. 
 
-                // Hook the start event so we can add consoles to the system.
-                SadConsole.Game.OnInitialize = Init;
+    2. In the project properties, set the **Output type** to **Windows Application**.
+    
+    3. In the project properties, make sure the **Startup object** is set to your `Program` class.
 
-                // Hook the update event that happens each frame so we can trap keys and respond.
-                SadConsole.Game.OnUpdate = Update;
-
-                // Hook the "after render" even though we're not using it.
-                SadConsole.Game.OnDraw = DrawFrame;
-
-                // Start the game.
-                SadConsole.Game.Instance.Run();
-
-                //
-                // Code here will not run until the game has shut down.
-                //
-            }
-
-            private static void DrawFrame(GameTime time)
-            {
-                // Custom drawing. You don't usually have to do this.
-            }
-
-            private static void Update(GameTime time)
-            {
-                // Called each logic update.
-            }
-
-            private static void Init()
-            {
-                // Create your main console here
-                SadConsole.Console console = new Console(80, 25);
-
-                console.Print(2, 1, "Hello World!");
-
-                // Set this console as the default screen
-                SadConsole.Global.CurrentScreen = console;
-            }
-        }
-    }
-
-    ```
-
-5. In the project properties, set the **Output type** to **Windows Application**.
-6. In the project properties, make sure the **Startup object** is set to your `Program` class.
 7. Press F5 to run.
 
 ## Next steps
