@@ -25,7 +25,7 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
 4. Select and install the `SadConsole` library.
 
-    ![nuget preview](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/part-1/part-1-nuget.png)
+    ![nuget preview](images/part1-nuget.png)
 
     >**NOTE**  
     >You can close the NuGet SadConsole Starter page that pops up, we're going to do all of the steps described by the starter page here.
@@ -95,7 +95,7 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
 15. Click the **Startup object** drop down and choose your program class. (You may need to compile first)
 
-    ![project program](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/part-1/project-program.png) 
+    ![project program](images/part1-project-program.png) 
 
 16. Save the project.
 
@@ -142,7 +142,7 @@ private static void Init()
 
 If you run the game, you'll see an `@` character in the middle of the screen.
 
-![@ character in a roguelike map](images\part1-player.png)
+![@ character in a roguelike map](images/part1-player.png)
 
 ## Closing thoughts
 
