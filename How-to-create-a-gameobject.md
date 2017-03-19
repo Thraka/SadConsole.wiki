@@ -58,4 +58,4 @@ and
 fallingText.Draw(time.ElapsedGameTime);
 ```
 
-Next, read through [this](Displaying gameobjects on a console viewarea) tutorial to understand how to draw an entity with a console.
+Next, read through [this](Displaying-gameobjects-on-a-console-viewarea) tutorial to understand how to draw an entity with a console.

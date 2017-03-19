@@ -1,10 +1,10 @@
 The `RenderArea` property on a `ISurface` allows you to only display a small section of the surface. This way you can have a giant surface that is bigger than the game window and allows you to scroll around. This is very useful for when you have console that represents the map or play area.
 
->**NOTE** You may want to review the introduction to [game objects article](How to create a gameobject).
+>**NOTE** You may want to review the introduction to [game objects article](How-to-create-a-gameobject).
 
 Here is an example (click on the screenshot) of a console with a bunch of random characters and colors. The console is 1000x1000 but the view area is only 80x24 and it can be scrolled.
 
-[![scrolling console](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/scrolling-example.png)](http://imgur.com/r7R7VA2)
+[![scrolling console](images/scrolling-example.png)](http://imgur.com/r7R7VA2)
 
 ### Use a render area
 By default the render area is the same size of the backing text surface and no optimizations are made. Once you set the `ISurface.RenderArea` property to something custom, optimizations take affect for rendering.
@@ -57,7 +57,7 @@ entity.Update();
 // Note, you need to call `entity.Render` after the console has been rendered
 ```
 
-![bad entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-bad.png)
+![bad entity position](images/entity-position-bad.png)
 
 To fix this, the game object has a property called `RenderOffset` which offsets the position on the screen where the game object would be rendered by that amount. To sync any game object's position with a console use this code:
 
@@ -68,7 +68,7 @@ entity.RenderOffset = console.RelativePosition - console.TextSurface.RenderArea.
 >**NOTE**  
 >You use `console.RelativePosition` instead of `console.Position` because the relative position takes into account any console parents that may offset where the console is located on the screen.
 
-![good entity position](https://raw.githubusercontent.com/Thraka/SadConsole/gh-pages/images/entity-position-good.png)
+![good entity position](images/entity-position-good.png)
 
 If you're using `TextSurface.RenderArea` on your console, you need to check and makes sure that the game object is actually located within the view of the console so that it doesn't appear outside of the render area. Set the game object `IsVisible` to hide game objects that are outside of what you're showing the user. Obviously if your console is exactly the same size of the view area you don't really have to worry about this.
 

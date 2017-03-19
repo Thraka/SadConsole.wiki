@@ -1,6 +1,6 @@
-A lot of the time you want a border around a console, which is pretty easy to do using the `Box` shape. (See the [2nd article](Roguelike Tutorial Part 2) in the roguelike tutorial series) However, if you want to use typing/virtual cursor or you're printing things that may wrap the next line, this becomes a problem. The text will wrap into the box border:
+A lot of the time you want a border around a console, which is pretty easy to do using the `Box` shape. However, if you want to use typing/virtual cursor or you're printing things that may wrap the next line, this becomes a problem. The text will wrap into the box border:
 
-![bordered console](https://github.com/Thraka/SadConsole/blob/gh-pages/images/text-wrap-border-problem.png)
+![bordered console](images/text-wrap-border-problem.png)
 
 Our border is supposed to be a decoration for the console and not get in the way of the console's normal functions. We can solve this by rendering a second console along with our first.
 
@@ -62,7 +62,7 @@ public override void Draw(TimeSpan delta)
 
 Now when we move and draw the console, it will look similar like this:
 
-![bordered console](https://github.com/Thraka/SadConsole/blob/gh-pages/images/text-wrap-border-solution1.png)
+![bordered console](images/text-wrap-border-solution1.png)
 
 >**TIP**
 >Don't forget that to adjust your console size and position to account for the border. This means the width and height of your console should be **-2** compared to the border, and your position should be **+1** of whatever normal values you were using.  

@@ -1,13 +1,13 @@
 Because of the way the system works, you use tile sets that map to character codes. Therefore, the tile set you use is a set of indexed graphics or, as is the default with SadConsole, a tile set of font characters.
 
-![font sample](https://github.com/Thraka/SadConsole/blob/gh-pages/images/font-sample.png)
+![font sample](images/font-sample.png)
 
 >**NOTE**  
 >Normally the background of the font texture is transparent, not black. It is black just for the examples here.
 
 Each graphical font has a special config file that tells SadConsole how to read it. Regardless of how the font is configured, it is always used in the same way. The font is broken down into cells which are referenced by index. This works by starting at index 0 for the top-left cell, and moving right, counting up from 0. Once the index reaches the end of the line, it moves to the next line continuing to count.
 
-![font indexing](https://github.com/Thraka/SadConsole/blob/gh-pages/images/how-font-works.png)
+![font indexing](images/how-font-works.png)
 
 This is how you write to the console. The `0` character on the keyboard is character code 48, which also happens to be the index in the font file that character `0` is placed. By default, all of the characters represented in the font file are placed in their matching character index. Character `A` (code 65) is placed at index 65, while character `z` (code 122) is placed at index 122, and so on.
 
@@ -31,7 +31,7 @@ Each `Console` actually uses the `TextSurface` property as it's source of charac
 Create a new console (10x10) which automatically uses the font assigned to the `SadConsole.Global.FontDefault` property. 
 
 ```csharp
-var myConsole = new SadConsole.Consoles.Console(10, 10);
+var myConsole = new SadConsole.Console(10, 10);
 ```
 
 Load a new font with `SadConsole.Global.LoadFont`. This adds the font into the system so that any console or text surface that is loaded can find the font.
