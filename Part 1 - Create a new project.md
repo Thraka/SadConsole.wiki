@@ -1,5 +1,3 @@
-# Part 1 - Create our SadConsole project
-
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
 
 ##### Tutorial index
@@ -30,7 +28,17 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
     >**NOTE**  
     >You can close the NuGet SadConsole Starter page that pops up, we're going to do all of the steps described by the starter page here.
 
+    This package will add a **program-example.cs** to your project, delete it.
+
 5. Search again for `monogame.framework` and install (most likely) either `MonoGame.Framework.WindowsDX` for DirectX or `MonoGame.Framework.DesktopGL` for OpenGL.
+
+    >**IMPORTANT**  
+    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
+    >
+    >1. Download this file and copy it to the root of your project.
+    >2. Right-click the **Project** > **Add** > **Reference...**.
+    >3. Click **Browse**
+    >4. Navigate to the dll file and select it.
 
 6. Close the NuGet tab.
 

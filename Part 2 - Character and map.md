@@ -1,5 +1,3 @@
-# Part 2 - Character and map
-
 In this article we'll create objects that represent the player, monsters, and walls. We'll also handle keyboard input to move our player character around the screen. 
 
 ##### Tutorial index

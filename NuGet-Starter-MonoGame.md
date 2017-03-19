@@ -15,17 +15,19 @@ If you're creating a new project from scratch, the best way would be to:
 2. Right-click on the project and click Manage NuGet Packages.
 3. Search for [SadConsole](https://www.nuget.org/packages/SadConsole/) and add it.
 
+    ![nuget preview](images/part1-nuget.png)
+
     >**TIP:**  
     >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.
 
-5. Add a MonoGame.Framework.* NuGet package. You can use the desired platform.
+5. Add a _MonoGame.Framework.*_ NuGet package. You can use the desired platform.
     * If you're making a Windows app, choose either [MonoGame.Framework.WindowsDX](https://www.nuget.org/packages/MonoGame.Framework.WindowsDX/) or [MonoGame.Framework.DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
     * If you're making a Windows & Linux app, choose [MonoGame.Framework.DesktopGL](https://www.nuget.org/packages/MonoGame.Framework.DesktopGL/)
     * If you're making a UWP app, choose [MonoGame.Framework.WindowsUniversal](https://www.nuget.org/packages/MonoGame.Framework.WindowsUniversal/)
     * If you're making an Android app, choose [MonoGame.Framework.Android](https://www.nuget.org/packages/MonoGame.Framework.Android/)
 
     >**IMPORTANT**  
-    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Right now the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
+    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
     >
     >1. Download this file and copy it to the root of your project.
     >2. Right-click the **Project** > **Add** > **Reference...**.
