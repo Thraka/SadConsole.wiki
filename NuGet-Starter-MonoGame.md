@@ -17,7 +17,7 @@ If you're creating a new project from scratch, the best way would be to:
 
     ![nuget preview](images/part1-nuget.png)
 
-    >**TIP:**  
+    >### **TIP**
     >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.
 
 5. Add a _MonoGame.Framework.*_ NuGet package. You can use the desired platform.
@@ -26,13 +26,13 @@ If you're creating a new project from scratch, the best way would be to:
     * If you're making a UWP app, choose [MonoGame.Framework.WindowsUniversal](https://www.nuget.org/packages/MonoGame.Framework.WindowsUniversal/)
     * If you're making an Android app, choose [MonoGame.Framework.Android](https://www.nuget.org/packages/MonoGame.Framework.Android/)
 
-    >**IMPORTANT**  
-    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
+    >### **IMPORTANT**
+    >If you chose the **DesktopGL** library, you need to add a copy of **SDL2.dll** to your project. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll).
     >
     >1. Download this file and copy it to the root of your project.
-    >2. Right-click the **Project** > **Add** > **Reference...**.
-    >3. Click **Browse**
-    >4. Navigate to the dll file and select it.
+    >2. Right-click the **Project** > **Add** > **Existing item...**.
+    >3. Navigate to the dll file and select it.
+    >4. Select the file in the **Solution explorer** and in the **Properties** pane, set **Copy to Output Directory** to **Copy if newer**.
 
 4. The **SadConsole** NuGet package should have added a `program-example.cs` to your project.
 
