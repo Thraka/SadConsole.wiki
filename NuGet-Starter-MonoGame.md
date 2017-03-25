@@ -1,4 +1,4 @@
-This page is for those who have just installed the [SadConsole NuGet](https://www.nuget.org/packages/SadConsole/), or have not created a project yet. If you haven't done anything yet, start with the [Create a new SadConsole project](Create-a-new-SadConsole-project) article.
+This page is for those who have just installed the [SadConsole NuGet](https://www.nuget.org/packages/SadConsole/). If you have not created a project yet, start with the [Create a new SadConsole project](Create-a-new-SadConsole-project) article.
 
 -----
 
