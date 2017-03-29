@@ -1,8 +1,8 @@
-When SadConsole draws a ditry surface, it does not draw it directly to the screen. Each Surface has a [CachedTexture][] property that represents the last drawn state of the surface. All of these surfaces are gatherd together and drawn on a final texture at [`Global.RenderOutput`][]. This texture is then drawn to the screen.
+When SadConsole draws a ditry surface, it does not draw it directly to the screen. Each Surface has a [`CachedTexture`][] property that represents the last drawn state of the surface. All of these surfaces are gatherd together and drawn on a final texture at [`Global.RenderOutput`][]. This texture is then drawn to the screen.
 
 ## Cached textures
 
-As stated above, each surface creates a texture that represents the final look of the console. A [`SadConsole.Renderers.ISurfaceRenderer`][] object is responsible for this. When the renderer processes a surface, it first checks if the [`IsDirty`][] property is set to `true`. If so, it updates the cached texture with the latest state of the surface. Therefor, each surface has a copy of what it is going to draw. 
+As stated above, each surface creates a texture that represents the final look of the console. A [`SadConsole.Renderers.ISurfaceRenderer`][] object is responsible for this. When the renderer processes a surface, it first checks if the [`IsDirty`][] property is set to `true`. If so, it updates the cached texture with the latest state of the surface. Therefor, each surface has a copy of what it is going to draw.
 
 This is effecient because there is less to render to the screen each frame. A 100x100 console has about 20,000 sprite-draws each frame. If a surface doesn't change very often, this is a lot of wasted time for your GPU. By caching each draw to a texture, a single draw call is required each frame instead of all 20,000 individual draws.
 
@@ -64,14 +64,9 @@ The above code tells the graphics device to draw to the final rendered texture. 
 
 Finally, if the `Settings.DoFinalDraw` is `true`, the final render texture is then drawn to the screen. Why does this `DoFinalDraw` gate exist? This allows you to integrate SadConsole into an existing game. For example, if you had a 3D FPS where the player can walk up to and use a computer in the game, you can use SadConsole to process and draw. Then that final texture created by SadConsole could be mapped to the 3D computer object.
 
-[`Global.RenderOutput`]: http://test
-[`CachedTexture`]: http://test
-[`SadConsole.Renderers.ISurfaceRenderer`]: http://test
-[`SadConsole.Console`]: http://test
-[`SadConsoleGameComponent`]: http://test
-[`IsDirty`]: http://test
-[`SadConsole.Game.SadConsoleGameComponent`]: http://test
-[``]: http://test
-[``]: http://test
-[``]: http://test
-[``]: http://test
+[`Global.RenderOutput`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Global.cs
+[`CachedTexture`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Surfaces/BasicSurface.cs
+[`SadConsole.Renderers.ISurfaceRenderer`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Renderers/ISurfaceRenderer.cs
+[`SadConsole.Console`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/ConsoleTypes/Console.cs
+[`IsDirty`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Surfaces/BasicSurface.cs
+[`SadConsole.Game.SadConsoleGameComponent`]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Graphics.MonoGame/SadConsoleGameComponent.cs
