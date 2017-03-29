@@ -23,13 +23,11 @@ namespace SadRogue.Entities
 {
     public class EntityBase: SadConsole.GameHelpers.GameObject
     {
-        public EntityBase(Color foreground, Color background, int glyph) : base()
+        public EntityBase(Color foreground, Color background, int glyph) : base(1, 1)
         {
-            Animation = new SadConsole.Surfaces.AnimatedSurface("default", 1, 1);
-            var frame = Animation.CreateFrame();
-            frame[0].Foreground = foreground;
-            frame[0].Background = background;
-            frame[0].Glyph = glyph;
+            Animation.CurrentFrame[0].Foreground = foreground;
+            Animation.CurrentFrame[0].Background = background;
+            Animation.CurrentFrame[0].Glyph = glyph;
         }
 
         public void MoveBy(Point change)
@@ -191,7 +189,7 @@ Next, we add a few temporary walls. And then we initialize the list of `Entities
 
 Now that we have a map data structure and some basic information, we will use a `Console` to not only display the map, but handle keyboard input as well.
 
-Create another folder in the project named `Consoles` and add a new class named `Map.cs`. This console will be the visual presenter of the map.
+Create another folder in the project named `Consoles` and add a new class named `MapConsole.cs`. This console will be the visual presenter of the map.
 
 ```csharp
 using Microsoft.Xna.Framework;
@@ -288,7 +286,7 @@ public void MoveBy(Point change)
 }
 ```
 
-Now the class checks the `MapData` if the tile we want to move to can be walked on or it blocks us. We don't have that method made yet so let's add it now. Open up the `Consoles/MapConsole.cs` file and add the method.
+Now the class checks the `MapData` if the tile we want to move to can be walked on or it blocks us. We don't have that method made yet so let's add it now. Open up the `Map.cs` file and add the method.
 
 ```csharp
 public bool IsTileWalkable(int x, int y)
