@@ -42,9 +42,9 @@ With your project created in Visual Studio and the [SadConsole NuGet]*https://ww
     >3. Navigate to the dll file and select it.
     >4. Select the file in the **Solution explorer** and in the **Properties** pane, set **Copy to Output Directory** to **Copy if newer**.
 
-4. Rename `program-example.cs` to `program.cs`.
+3. Rename `program-example.cs` to `program.cs`.
 
-    The **SadConsole** NuGet package that was [installed previously](Create-a-new-SadConsole-project) should have added a `program-example.cs` file to your project. 
+    The **SadConsole.Starter** NuGet package that was [installed previously](Create-a-new-SadConsole-project) should have added a `program-example.cs` file to your project. 
 
     If you have an existing `program.cs` file, delete it.
 

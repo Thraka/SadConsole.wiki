@@ -16,10 +16,10 @@ Now that you have the project created, you need to add reference to the SadConso
 
 1. Right-click on the project in the **Solution Explorer** pane and click **Manage NuGet Packages**.
 
-2. Search for **SadConsole**.
+2. Search for **SadConsole.Starter**.
 
 3. Select the package and then click **Install**.
 
     ![nuget preview](images/part1-nuget.png)
 
-When **SadConsole** is added to your project, Visual Studio should open up the [NuGet Starter MonoGame](NuGet-Starter-MonoGame) page which tells you next steps you need to do.
+When **SadConsole.Starter** is added to your project, Visual Studio should open up the [NuGet Starter MonoGame](NuGet-Starter-MonoGame) page which tells you next steps you need to do.

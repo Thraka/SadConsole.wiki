@@ -8,7 +8,9 @@ Check out the [NuGet starter](NuGet-Starter-MonoGame) instructions if you don't 
 
 1. After creating a new project, open the *game1.cs* or *game1.vb* source code file
 2. Right-click on the project and click Manage NuGet Packages.
-5. Search for [SadConsole](https://www.nuget.org/packages/SadConsole/) and add it.
+5. Search for [SadConsole.Starter](https://www.nuget.org/packages/SadConsole.Starter/) and add it.
+
+    ![nuget preview](images/part1-nuget.png)
 
     >**TIP:**  
     >If you're using **Linux**, NuGet may not setup your project correctly. Look at the folder containing your project. Add any **.font** and **.png** as project references and set them to **Copy to output folder**.

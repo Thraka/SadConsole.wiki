@@ -21,7 +21,7 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
 3. Click the **Browse** tab and then type in `sadconsole` into the search box.
 
-4. Select and install the `SadConsole` library.
+4. Select and install the `SadConsole.Starter` NuGet package.
 
     ![nuget preview](images/part1-nuget.png)
 
@@ -30,7 +30,7 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
     This package will add a **program-example.cs** to your project, delete it.
 
-5. Search again for `monogame.framework` and install (most likely) either `MonoGame.Framework.WindowsDX` for DirectX or `MonoGame.Framework.DesktopGL` for OpenGL.
+5. Search for `monogame.framework` and install (most likely) either `MonoGame.Framework.WindowsDX` for DirectX or `MonoGame.Framework.DesktopGL` for OpenGL.
 
     >**IMPORTANT**  
     >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
