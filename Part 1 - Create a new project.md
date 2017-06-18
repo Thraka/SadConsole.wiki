@@ -1,12 +1,19 @@
 In this series of tutorials we'll look at creating a roguelike while using SadConsole. SadConsole is a .NET library that works with MonoGame to create a tile based game. The focus of SadConsole though is to treat the tile system like a classic terminal or command prompt system.
 
+In this article we'll accomplish the following:
+
+- [ ] Create a new projec tin Visual Studio.
+- [ ] Add SadConsole to the project.
+- [ ] Display a character on the screen.
+
 ##### Tutorial index
 
 - **Part 1 - Create the project**
 - [Part 2 - Character and map](Part-2---Character-and-map)
+- [Part 3 - Map generation](Part-3---Map-generation)
 - More coming soon...
 
-[Download the source code for this tutorial series](SadConsole-RoguelikeTutorial.zip).
+[Download the source code for the entire series](SadConsole-RoguelikeTutorial.zip).
 
 
 ## Create the SadConsole project
@@ -15,7 +22,7 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
 1. Create a new Empty Project (of your language choice, the tutorial uses C#).
 
-    This creates a project that has little-to-no references on external libraries and doesn't create a default code file.
+   This creates a project that has little-to-no references on external libraries and doesn't create a default code file.
 
 2. Right-click on the project that was created and click **Manage NuGet Packages...**
 
@@ -23,22 +30,22 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
 4. Select and install the `SadConsole.Starter` NuGet package.
 
-    ![nuget preview](images/part1-nuget.png)
+   ![nuget preview](images/part1-nuget.png)
 
-    >**NOTE**  
-    >You can close the NuGet SadConsole Starter page that pops up, we're going to do all of the steps described by the starter page here.
+   >**NOTE**  
+   >You can close the NuGet SadConsole Starter page that pops up, we're going to do all of the steps described by the starter page here.
 
-    This package will add a **program-example.cs** to your project, delete it.
+   This package will add a **program-example.cs** to your project, delete it.
 
 5. Search for `monogame.framework` and install (most likely) either `MonoGame.Framework.WindowsDX` for DirectX or `MonoGame.Framework.DesktopGL` for OpenGL.
 
-    >**IMPORTANT**  
-    >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
-    >
-    >1. Download this file and copy it to the root of your project.
-    >2. Right-click the **Project** > **Add** > **Reference...**.
-    >3. Click **Browse**
-    >4. Navigate to the dll file and select it.
+   >**IMPORTANT**  
+   >If you chose the **DesktopGL** library, you need to add reference to **SDL2.dll**. Currently the MonoGame NuGet library is not providing this dll. There is a copy [here](https://github.com/Thraka/SadConsole/raw/master/src/DemoProject/DesktopGL/SDL2.dll). 
+   >
+   >1. Download this file and copy it to the root of your project.
+   >2. Right-click the **Project** > **Add** > **Reference...**.
+   >3. Click **Browse**
+   >4. Navigate to the dll file and select it.
 
 6. Close the NuGet tab.
 
@@ -157,3 +164,5 @@ If you run the game, you'll see an `@` character in the middle of the screen.
 We've initialized SadConsole and displayed a simple console with a character. Pretty simple huh? A few lines of code and we're off and running.
 
 In the [next step](Part 2---Character-and-map) of the tutorial we'll create our own custom console and display a player character on it.
+
+[Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%201.zip?raw=true)
