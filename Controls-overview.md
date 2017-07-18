@@ -1,7 +1,7 @@
 SadConsole provides a GUI system with the `SadConsole.Controls` namespace. You can display control surfaces, use popup windows and dialogs, even create new controls. This basic functionality is demonstrated in the [DemoProject/CustomConsoles/ControlsTest][controls-test] code file.
 
 ## ControlConsole
-A special console is provided that manages rendering and managing controls. Each control must used with the [SadConsole.ControlsConsole][controlsconsole] type.
+A special console is provided that manages rendering and managing controls. Each control must used with the [SadConsole.ControlsConsole][controls-console] type.
 
 The ControlsConsole not only hosts the controls, but it also manages input, focus, and state of the controls. Additionally it makes sure that the renderer of the console knows about the controls. This however requires that a special renderer be used, [SadConsole.Renderers.ControlsConsoleRenderer][controls-renderer]. The reason we do not use the normal [ConsoleRenderer][console-renderer] is that each control is its own [Surface][textsurface]. The controls are not rendered to the backing Surface but instead are rendered after that Surface has already been drawn.
 
