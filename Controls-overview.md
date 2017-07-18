@@ -55,7 +55,7 @@ Working with multiple controls is just as easy as working with a single control.
 
 Delete the previous code that when you clicked a button a random background color was set. Also, delete the `button1` code and we'll recreate it with some new code. In this example we'll create a label, a button, and an input box. The [input box][inputbox] will be where you enter a name, and when you click on the button, a message is printed at the top of the console.
 
-You'll notice the `label1` control is not of a type named something like `Label` but instead is a [SadConsole.Controls.DrawingSurface][drawingsurface]. The DrawingSurface is just a TextSurface that is a blank canvas for you to draw on and then position as if it was any other control.
+You'll notice the `label1` control is not of a type named something like `Label` but instead is a [SadConsole.Controls.DrawingSurface][drawingsurface]. The DrawingSurface is just a BasicSurface that is a blank canvas for you to draw on and then position as if it was any other control.
 
 ```csharp
 var label1 = new SadConsole.Controls.DrawingSurface(20, 1);
@@ -121,16 +121,15 @@ window.Title = "Question";
 window.Center();
 window.Show(true);
 ``` 
+https://github.com/Thraka/SadConsole/tree/master/src/
 
-
-[controls-console]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Consoles/ControlsConsole.cs
-[controls-nuget]: https://www.nuget.org/packages/SadConsole.Controls/
-[controls-test]: https://github.com/Thraka/SadConsole/blob/master/src/StarterProject/SharedCode/CustomConsoles/ControlsTest.cs
-[controls-renderer]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Consoles/ControlsConsoleRenderer.cs
-[console-renderer]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Core/Consoles/Renderers/TextSurfaceRenderer.cs
-[textsurface]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Core/Consoles/TextSurface.cs
-[drawingsurface]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Controls/DrawingSurface.cs
-[button]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Controls/Button.cs
-[inputbox]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Controls/InputBox.cs
-[window]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Consoles/Window.cs
-[window-renderer]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Controls/Consoles/WindowRenderer.cs
+[controls-test]:     https://github.com/Thraka/SadConsole/blob/master/src/DemoProject/SharedCode/CustomConsoles/ControlsTest.cs
+[controls-renderer]: https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Renderers/ControlsConsoleRenderer.cs
+[console-renderer]:  https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Renderers/SurfaceRenderer.cs
+[textsurface]:       https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Surfaces/BasicSurface.cs
+[drawingsurface]:    https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Controls/DrawingSurface.cs
+[button]:            https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Controls/Button.cs
+[inputbox]:          https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Controls/InputBox.cs
+[window]:            https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Consoles/Window.cs
+[window-renderer]:   https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/Renderers/WindowRenderer.cs
+[controls-console]:  https://github.com/Thraka/SadConsole/blob/master/src/SadConsole.Shared/ConsoleTypes/ControlsConsole.cs
