@@ -165,4 +165,4 @@ We've initialized SadConsole and displayed a simple console with a character. Pr
 
 In the [next step](Part 2---Character-and-map) of the tutorial we'll create our own custom console and display a player character on it.
 
-[Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%201.zip?raw=true)
+[Download the source code for the entire series](SadConsole-RoguelikeTutorial.zip).

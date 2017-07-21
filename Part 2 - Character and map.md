@@ -438,4 +438,4 @@ In this part of the series we created some map tile objects, a player entity, an
 
 In the [next step](Part-3---Map-generation) of the tutorial we'll handle randomizing and scrolling the map.
 
-[Download the source code for this tutorial](https://github.com/Thraka/SadConsole/blob/gh-pages/images/roguelike-example/SadConsole-RoguelikeTutorial%20-%20Part%202.zip?raw=true)
+[Download the source code for the entire series](SadConsole-RoguelikeTutorial.zip).
