@@ -87,6 +87,9 @@ You need to create a new blank .NET project in [Visual Studio](https://www.visua
 
                 // Start the game.
                 SadConsole.Game.Instance.Run();
+
+                // Clean up
+                SadConsole.Game.Instance.Dispose();
             }
 
             private static void Update(GameTime delta)
