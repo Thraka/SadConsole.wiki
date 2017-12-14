@@ -2,9 +2,9 @@ In this series of tutorials we'll look at creating a roguelike while using SadCo
 
 In this article we'll accomplish the following:
 
-- [ ] Create a new projec tin Visual Studio.
-- [ ] Add SadConsole to the project.
-- [ ] Display a character on the screen.
+- [x] Create a new projec tin Visual Studio.
+- [x] Add SadConsole to the project.
+- [x] Display a character on the screen.
 
 ##### Tutorial index
 

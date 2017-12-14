@@ -1,9 +1,9 @@
 In this article we'll accomplish the following:
 
-- [ ] Create objects to represent the player.
-- [ ] Create map tiles and a map.
-- [ ] Display a map and player on the screen.
-- [ ] Use the keyboard to move the player.
+- [x] Create objects to represent the player.
+- [x] Create map tiles and a map.
+- [x] Display a map and player on the screen.
+- [x] Use the keyboard to move the player.
 
 ##### Tutorial index
 
