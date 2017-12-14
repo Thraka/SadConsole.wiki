@@ -166,6 +166,6 @@ If you run the game, you'll see an `@` character in the middle of the screen.
 
 We've initialized SadConsole and displayed a simple console with a character. Pretty simple huh? A few lines of code and we're off and running.
 
-In the [next step](Part 2---Character-and-map) of the tutorial we'll create our own custom console and display a player character on it.
+In the [next step](Part-2---Character-and-map) of the tutorial we'll create our own custom console and display a player character on it.
 
 [Download the source code for the entire series](SadConsole-RoguelikeTutorial.zip).
