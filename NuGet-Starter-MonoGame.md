@@ -41,6 +41,8 @@ With your project created in Visual Studio and the [SadConsole NuGet]*https://ww
     >2. Right-click the **Project** > **Add** > **Existing item...**.
     >3. Navigate to the dll file and select it.
     >4. Select the file in the **Solution explorer** and in the **Properties** pane, set **Copy to Output Directory** to **Copy if newer**.
+    >
+    >   
     > If you get a **System.BadImageFormatException** error, try downloading the 32-bit version of SDL2.dll from https://www.libsdl.org/download-2.0.php 
 
 3. Rename `program-example.cs` to `program.cs`.
