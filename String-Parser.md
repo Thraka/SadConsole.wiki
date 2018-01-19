@@ -6,11 +6,11 @@ SadConsole provides 4 out of the box commands.
 
 | Command   | Format                                                     | Description                          |
 | --------- | ---------------------------------------------------------- | ------------------------------------ |
-| [r,recolor][cr]  | `[c:r f|b:color[:count]]`           | Recolor the foreground or background |
-| [m,mirror][cm]   | `[c:r 0|1|2|None|FlipHorizontally|FlipVertically[:count]]` | Set SpriteEffect (mirroring)         |
-| [u,undo][cu]     | `[c:undo [count:f|b|g|e|m|a]]`                             | Remove the last command              |
+| [r,recolor][cr]  | `[c:r f\|b:color[:count]]`           | Recolor the foreground or background |
+| [m,mirror][cm]   | `[c:r 0\|1\|2\|None\|FlipHorizontally\|FlipVertically[:count]]` | Set SpriteEffect (mirroring)         |
+| [u,undo][cu]     | `[c:undo [count:f\|b\|g\|e\|m\|a]]`                             | Remove the last command              |
 | [b,blink][cb]    | `[c:b [count:speed]]`                                      | Blinks a set of characters           |
-| [g,grad][cg]     | `[c:g f|b:color[:color]:count]`                            | Applies a gradient across a set of characters |
+| [g,grad][cg]     | `[c:g f\|b:color[:color]:count]`                            | Applies a gradient across a set of characters |
 | [sg,sglyph][csg] | `[c:sg glyph index[:count]]`                               | Sets the glyph for the `count` of characters  | 
 
 A command is built with this string format: `[c:{command} {parameters}]`
