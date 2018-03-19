@@ -4,7 +4,7 @@ When SadConsole draws a ditry surface, it does not draw it directly to the scree
 
 As stated above, each surface creates a texture that represents the final look of the console. A [`SadConsole.Renderers.ISurfaceRenderer`][] object is responsible for this. When the renderer processes a surface, it first checks if the [`IsDirty`][] property is set to `true`. If so, it updates the cached texture with the latest state of the surface. Therefor, each surface has a copy of what it is going to draw.
 
-This is effecient because there is less to render to the screen each frame. A 100x100 console has about 20,000 sprite-draws each frame. If a surface doesn't change very often, this is a lot of wasted time for your GPU. By caching each draw to a texture, a single draw call is required each frame instead of all 20,000 individual draws.
+This is efficient because there is less to render to the screen each frame. A 100x100 console has about 20,000 sprite-draws each frame. If a surface doesn't change very often, this is a lot of wasted time for your GPU. By caching each draw to a texture, a single draw call is required each frame instead of all 20,000 individual draws.
 
 ## Final draw
 
