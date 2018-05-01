@@ -65,4 +65,4 @@ With your project created in Visual Studio and the [SadConsole NuGet](https://ww
 
 ## Next steps
 
-Now that you have the project created and working, check out the [existing tutorials](Tutorials). These will walk you through the basics.
+Now that you have the project created and working, check out the [existing tutorials](Home). These will walk you through the basics.
