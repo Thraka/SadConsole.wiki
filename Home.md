@@ -15,7 +15,7 @@ Once you have a basic SadConsole project up-and-running, use these tutorials to 
 
 Knowing more about how SadConsole works can help you think your way out of a problem. You will also come to know how to work around the engine features to accomplish your design goals.
 
-* [Understanding SadConsole.Global](Understanding SadConsole.Global)
+* [Understanding SadConsole.Global](Understanding-SadConsole.Global) -- COMING SOON
 * [How does SadConsole draw?](How-SadConsole-draws-to-the-screen)
 * [Create and load fonts](Basic-font-information)
 
