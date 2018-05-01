@@ -25,7 +25,7 @@ If you added this NuGet package from:
 
 ## Setup SadConsole
 
-With your project created in Visual Studio and the [SadConsole NuGet]*https://www.nuget.org/packages/SadConsole/) package added, do the following:
+With your project created in Visual Studio and the [SadConsole NuGet](https://www.nuget.org/packages/SadConsole/) package added, do the following:
 
 1. In the **Solution Explorer**, right-click on the project, and click **Manage NuGet Packages**.
 2. Search for and install a _MonoGame.Framework.*_ package. You can use the desired platform.
