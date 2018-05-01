@@ -10,15 +10,16 @@ Once you have a basic SadConsole project up-and-running, use these tutorials to 
 * [How to Create a Console](How-to-Create-and-Print-on-a-Console)
 * [How to Draw on a Console](How-to-Draw-on-a-Console)
 * [How to Change the font size of a console](Basic-font-information#change-the-font-of-a-console)
+* [Printing pretty with a cursor object](Cursor-vs-print) -- COMING SOON
 
 ## Concepts
 
 Knowing more about how SadConsole works can help you think your way out of a problem. You will also come to know how to work around the engine features to accomplish your design goals.
 
 * [Understanding SadConsole.Global](Understanding-SadConsole.Global) -- COMING SOON
+* [What are Screens, Consoles, and Surfaces?](How-Screens-Consoles-and-Surfaces-work) -- COMING SOON
 * [How does SadConsole draw?](How-SadConsole-draws-to-the-screen)
 * [Create and load fonts](Basic-font-information)
-
 
 ## Advanced
 
