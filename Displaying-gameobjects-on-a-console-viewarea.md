@@ -1,1 +1,0 @@
-This article has moved to http://sadconsole.com/docs/displaying-gameobjects-on-a-console-viewarea.html

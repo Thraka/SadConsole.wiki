@@ -1,1 +1,0 @@
-This article has moved to http://sadconsole.com/docs/how-to-create-and-print-on-a-console.html

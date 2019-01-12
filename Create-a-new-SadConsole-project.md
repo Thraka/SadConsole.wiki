@@ -1,1 +1,0 @@
-This article has moved to http://sadconsole.com/docs/create-a-new-sadconsole-project.html
